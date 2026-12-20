@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-TW"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Day 1｜小松機場 → 金澤 → 今井金箔</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#faf8f5;color:#203041}header,footer{padding:.6rem .8rem}h1{font-size:1rem;margin:0 0 .25rem}#map{height:68vh;min-height:320px}.pin{box-sizing:border-box;height:28px;min-width:28px;width:max-content;padding:0 5px;border-radius:16px;background:#164878;color:white;border:2px solid white;box-shadow:0 1px 5px #0008;display:grid;place-items:center;white-space:nowrap;font:bold 13px/1 system-ui,sans-serif;transform:translateX(-50%)}.leaflet-marker-icon:focus-visible .pin{outline:2px solid #ffbf53;outline-offset:2px}.walk{color:#17654a}.bus{color:#a84807}.local{color:#2458a6}button{margin:.25rem .35rem 0 0;padding:.25rem .5rem;background:white;border:1px solid #869391;border-radius:.35rem;color:#182536;cursor:pointer}footer{font-size:.85rem}</style></head><body>
+<header><h1>Day 1｜小松機場 → 金澤 → 今井金箔</h1><div><b class="walk">綠虛線：步行</b>・<b class="bus">橘線：巴士</b>・<b class="local">藍線：市區移動參考</b></div><button id="all" type="button">看全程</button><button id="local" type="button">看金澤市區</button></header>
+<div id="map" role="region" aria-label="Day 1 編號路線互動地圖"></div><footer>東茶屋街為選走；晚餐店家未定，不另標點。橘線與藍線依道路估繪，非實際巴士軌跡。<br><a href="https://www.kinpaku.co.jp/store" target="_blank" rel="noopener">確認今井金箔總店地址</a></footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>
+const stops=[["komatsu",[36.40261,136.41368],"1","小松機場旅客航廈","抵達後搭機場巴士"],["station",[36.57858,136.64644],"2","金澤站西口","機場巴士下車；鼓門及午餐在站區"],["hotel",[36.578491,136.6501791],"3 / 6","Hotel Kanazawa","寄放行李；之後回櫃檯完成報到，可按行程調整"],["tea",[36.572614,136.6664736],"4","東茶屋街（選走）","時間夠才去，這裡不是金箔體驗報到地點"],["gold",[36.554244,136.658545],"5","今井金箔總店","15:00 金箔體驗；金澤市幸町 7-3"],["neon",[36.5783643,136.6549886],"7","NEON HOTEL","實際住宿地點"]], routes=[{"st":true,"km":32.39,"p":[[36.40263,136.41366],[36.40165,136.41164],[36.40381,136.41155],[36.40749,136.42027],[36.40781,136.43028],[36.42122,136.43365],[36.42313,136.42929],[36.43903,136.43723],[36.48981,136.48103],[36.53761,136.5312],[36.54581,136.54711],[36.55474,136.58351],[36.57935,136.61698],[36.57437,136.64162],[36.57872,136.64608]],"sty":"bus","caption":"機場巴士道路示意"},{"st":true,"km":0.47,"p":[[36.57863,136.64649],[36.57834,136.64702],[36.57875,136.64729],[36.57815,136.64845],[36.57884,136.64894],[36.57855,136.64958],[36.57849,136.64954],[36.57827,136.65],[36.57828,136.65024]],"sty":"foot","caption":"金澤站西口 → Hotel Kanazawa"},{"st":true,"km":3.44,"p":[[36.57822,136.65027],[36.57161,136.64601],[36.56768,136.64496],[36.56569,136.64494],[36.56418,136.64786],[36.56274,136.64957],[36.56073,136.65094],[36.5581,136.65384],[36.55587,136.65776],[36.55452,136.65677],[36.55418,136.65851]],"sty":"local","caption":"市區移動道路參考（非指定巴士路線）"},{"st":true,"km":3.38,"p":[[36.55418,136.65851],[36.55457,136.65896],[36.55523,136.65823],[36.55555,136.65836],[36.5581,136.65384],[36.56073,136.65094],[36.56274,136.64957],[36.56418,136.64786],[36.56569,136.64494],[36.56768,136.64496],[36.57161,136.64601],[36.57822,136.65027]],"sty":"local","caption":"回報到櫃檯的道路參考"},{"st":true,"km":0.47,"p":[[36.57828,136.65024],[36.57841,136.65087],[36.57847,136.65097],[36.57849,136.65111],[36.57838,136.65109],[36.57873,136.65295],[36.57897,136.65355],[36.5789,136.65363],[36.57885,136.65387],[36.57858,136.65435],[36.57832,136.65496]],"sty":"foot","caption":"Hotel Kanazawa → NEON HOTEL"}], focus=["station","hotel","tea","gold","neon"];
+if(!window.L){document.getElementById('map').textContent=stops.map(([, ,number,name])=>number+' '+name).join(' → ');}
+else {
+ const map=L.map('map');
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+ const dots=stops.map(([key,p,number,name,sub])=>{
+   const icon=L.divIcon({className:'itinerary-pin',html:'<span class="pin">'+number+'</span>',iconSize:[0,28],iconAnchor:[0,14],popupAnchor:[0,-14]});
+   return L.marker(p,{icon,title:number+'｜'+name,alt:number+'｜'+name,riseOnHover:true}).addTo(map).bindPopup('<strong>'+number+'｜'+name+'</strong><br>'+sub);
+ });
+ const colors={bus:'#c55b12',foot:'#1b7f5a',local:'#2458a6'};
+ const lines=routes.map(x=>L.polyline(x.p,{color:colors[x.sty],weight:5,dashArray:!x.st||x.sty==='foot'?'8 7':null}).addTo(map).bindTooltip(x.caption+(!x.st?'（僅方向示意）':'')));
+ const full=()=>map.fitBounds(L.featureGroup([...dots,...lines]).getBounds(),{padding:[22,22]});
+ const local=()=>map.fitBounds(stops.filter(([key])=>focus.includes(key)).map(([,p])=>p),{padding:[26,26],maxZoom:17});
+ document.getElementById('all').addEventListener('click',full);
+ document.getElementById('local').addEventListener('click',local);
+ full();
+ if(window.ResizeObserver)new ResizeObserver(()=>map.invalidateSize({pan:false})).observe(document.getElementById('map'));
+}
+</script></body></html>
