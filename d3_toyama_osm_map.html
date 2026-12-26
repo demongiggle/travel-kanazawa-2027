@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 3｜富山一日遊 OpenStreetMap</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+body{margin:0;background:#faf8f5;color:#203041;font:14px/1.5 system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{padding:10px 12px;border-bottom:1px solid #ddd}h1{font-size:16px;margin:0 0 5px}.guide{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px}.line{display:inline-block;width:23px;border-top:4px dashed;vertical-align:middle;margin-right:4px}.walk{color:#1b7f5a}.train{color:#2458a6}.tram{color:#c55b12}.controls{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}button{border:1px solid #8b948e;background:white;color:#203041;border-radius:5px;padding:5px 9px;font:inherit;cursor:pointer}button:focus-visible{outline:2px solid #2458a6}#map{height:72vh;min-height:330px;flex:1}.note{font-size:12px;margin:6px 12px} .stop-pin{box-sizing:border-box;width:28px;height:28px;display:grid;place-items:center;background:#164878;color:#fff;border:2px solid #fff;border-radius:50%;box-shadow:0 1px 5px #0008;font:bold 14px/1 system-ui,sans-serif}.leaflet-marker-icon:focus-visible .stop-pin{outline:2px solid #ffbf53;outline-offset:2px}.stops{display:flex;flex-wrap:wrap;gap:5px;margin:8px 12px}.stops button{font-size:12px}.stop-label{font-weight:700}
+</style>
+</head>
+<body>
+<header><h1>Day 3｜NEON HOTEL → 富山一日遊</h1>
+<div class="guide"><span><i class="line walk"></i>步行</span><span><i class="line train"></i>北陸新幹線</span><span><i class="line tram"></i>富山市內電車</span></div>
+<div class="controls"><button id="whole-map" type="button">顯示全程</button><button id="kanazawa-map" type="button">金澤出發</button><button id="toyama-map" type="button">富山市區放大</button></div>
+</header>
+<div id="map" role="region" aria-label="金澤至富山行程示意地圖，含六個編號地點"></div>
+<div class="stops" id="stop-buttons"></div>
+<p class="note"><strong>順序：</strong>①旅館 → ②金澤站 → ③富山站 → ④玻璃美術館 → ⑤科學博物館 → 回③富山站 → ⑥環水公園 → 回③、②、①。若風雪太大可略過公園。</p>
+<p class="note">地標依既有飯店位置及 OSM 資料標示；彩色虛線為站點與景點間的交通方向示意，非實際軌道、行人導航或 GPS 軌跡。<a href="https://toyama-glass-art-museum.jp/visitor/" target="_blank" rel="noopener">玻璃美術館交通</a>｜<a href="https://www.tsm.toyama.toyama.jp/for_visitors/" target="_blank" rel="noopener">科學博物館交通</a>｜<a href="https://www.kansui-park.jp/access/" target="_blank" rel="noopener">環水公園交通</a></p>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const stops=[
+ {n:1, p:[36.5783643,136.6549886],name:"NEON HOTEL 眠音旅館",note:"住宿地點，步行至金澤站"},
+ {n:2, p:[36.57805,136.64803],name:"金澤站",note:"搭北陸新幹線至富山；自由席搭つるぎ／はくたか"},
+ {n:3, p:[36.70143,137.21336],name:"富山站",note:"新幹線約22–23分鐘；轉市內電車。科學博物館後回富山站，再步行去公園；返金澤也由此出發。"},
+ {n:4, p:[36.68835,137.21494],name:"富山市玻璃美術館",note:"市內電車西町下車約1分鐘，9:30–18:00"},
+ {n:5, p:[36.68084,137.21185],name:"富山市科學博物館",note:"西中野下車步行約7分鐘，9:00–17:00；13:30柯南星象劇場"},
+ {n:6, p:[36.70967,137.21260],name:"富岩運河環水公園",note:"富山站步行約9分鐘；17:00–22:00點燈。"}
+];
+const west=[36.68912,137.21567], south=[36.680722,137.216750];
+const p=n=>stops[n-1].p;
+const legs=[
+ {mode:"walk",pts:[p(1),p(2)],label:"步行｜旅館往返金澤站"},
+ {mode:"train",pts:[p(2),p(3)],label:"北陸新幹線｜金澤往返富山（方向示意）"},
+ {mode:"tram",pts:[p(3),west,south],label:"路面電車｜富山站→西町→西中野，回程反向搭乘"},
+ {mode:"walk",pts:[west,p(4)],label:"西町→玻璃美術館"},
+ {mode:"walk",pts:[south,p(5)],label:"西中野→科學博物館"},
+ {mode:"walk",pts:[p(3),p(6)],label:"步行｜富山站北口往返環水公園"}
+];
+if(!window.L){
+ document.getElementById("map").textContent="目前載不到互動地圖，請參考下方編號行程。";
+ document.querySelectorAll(".controls button").forEach(b=>b.disabled=true);
+}else{
+ const map=L.map("map");
+ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+ const colors={walk:"#1b7f5a",train:"#2458a6",tram:"#c55b12"};
+ legs.forEach(leg=>L.polyline(leg.pts,{color:colors[leg.mode],weight:5,dashArray:leg.mode==="train"?"14 8":"7 6"}).addTo(map).bindTooltip(leg.label));
+ [[west,"西町電車站"],[south,"西中野電車站"]].forEach(([pt,name])=>L.circleMarker(pt,{radius:5,color:"#c55b12",weight:2,fillColor:"#fff",fillOpacity:1}).addTo(map).bindTooltip(name).bindPopup(name));
+ stops.forEach(s=>{
+   const title=s.n+"｜"+s.name;
+   const icon=L.divIcon({className:"toyama-numbered-marker",html:'<span class="stop-pin">'+s.n+'</span>',iconSize:[28,28],iconAnchor:[14,14],popupAnchor:[0,-14]});
+   const marker=L.marker(s.p,{icon,title,alt:title,riseOnHover:true}).addTo(map).bindPopup('<b>'+title+'</b><br>'+s.note);
+   const b=document.createElement("button");b.type="button";b.textContent=title;b.addEventListener("click",()=>{map.setView(s.p,16);marker.openPopup()});document.getElementById("stop-buttons").appendChild(b);
+ });
+ const fit=points=>{map.invalidateSize({pan:false});map.fitBounds(points,{padding:[30,30],maxZoom:16})};
+ let activeView="whole";
+ const views={whole:stops.map(s=>s.p),kanazawa:stops.slice(0,2).map(s=>s.p),toyama:[...stops.slice(2).map(s=>s.p),west,south]};
+ function choose(key){activeView=key;fit(views[key])}
+ document.getElementById("whole-map").addEventListener("click",()=>choose("whole"));
+ document.getElementById("kanazawa-map").addEventListener("click",()=>choose("kanazawa"));
+ document.getElementById("toyama-map").addEventListener("click",()=>choose("toyama"));
+ choose("whole");
+ let wasVisible=false;
+ if(window.ResizeObserver)new ResizeObserver(()=>{const visible=document.getElementById("map").clientWidth>0;if(visible&&!wasVisible)choose(activeView);else if(visible)map.invalidateSize({pan:false});wasVisible=visible}).observe(document.getElementById("map"));
+}
+</script>
+</body>
+</html>
