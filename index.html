@@ -53,6 +53,14 @@
         .d3-toyama-table tbody tr:last-child > * { border-bottom:0; }
         .d3-toyama-table small { font-size:11px; color:#52635c; font-weight:400; }
         .d3-toyama-table:focus-visible { outline:2px solid #2a6a57; }
+
+        .d3-toyama-timeline { margin:0 0 0 6px; padding-left:20px; border-left:2px solid #b5d6cb; list-style:none; }
+        .d3-toyama-timeline li { position:relative; padding:0 0 18px; }
+        .d3-toyama-timeline li:last-child { padding-bottom:0; }
+        .d3-toyama-timeline li::before { content:""; position:absolute; width:12px; height:12px; background:#2a6a57; border:2px solid white; box-sizing:border-box; border-radius:50%; top:5px; left:-27px; box-shadow:0 0 0 1px #2a6a57; }
+        .d3-toyama-time { display:inline-block; padding:2px 7px; margin:0 0 4px; background:#e1f0e9; color:#1f5748; font-size:12px; font-weight:700; border-radius:4px; font-variant-numeric:tabular-nums; }
+        .d3-toyama-timeline li > strong { display:block; font-size:14px; color:#203d36; }
+        .d3-toyama-timeline li p { margin:4px 0 0; color:#4b5563; line-height:1.55; }
     </style>
 </head>
 <body class="h-full flex flex-col font-sans antialiased selection:bg-kanazawa-goldlight selection:text-kanazawa-dark">
@@ -595,9 +603,23 @@
                             <details id="d3-plan-toyama" class="d3-plan d3-plan-toyama">
                                 <summary class="d3-plan-summary"><span class="d3-plan-number">03</span><span class="d3-plan-label"><strong>富山一日遊</strong><small>玻璃美術館＋科學博物館＋環水公園 · 新幹線約 22–23 分鐘</small></span></summary>
                                 <div class="d3-plan-body space-y-4 text-sm text-gray-700 leading-relaxed">
-                                    <p class="text-xs text-gray-600 leading-relaxed">
-                                若改走富山，先搭北陸新幹線（金澤 ➔ 富山，自由席成人單程 <strong>¥2,860</strong>，約 22–23 分；<strong>かがやき</strong> 為全車指定席，自由席請搭 <strong>つるぎ／はくたか</strong>）。市區路面電車搭 3 次以上可買「市內電車 1 日フリーきっぷ」：成人 <strong>¥650</strong>、小兒 <strong>¥330</strong>（路面電車全線 + 電鐵富山 ➔ 南富山間）。以下三點依序走，風雪大時環水公園可跳過、改在富山站吃飯購物。
-                            </p>
+                            <section id="d3-toyama-transport" class="rounded-xl border border-blue-100 bg-white p-4 space-y-4">
+                                <h4 class="font-serif font-bold text-lg text-kanazawa-dark">交通與遊覽時間軸｜1/22（五）</h4>
+                                <p class="text-xs text-gray-500">以下為建議安排（日本時間），不是已訂車票或實際班次。以 13:30 星象劇場與 17:00 點燈為固定時間；交通預留冬季步行和等車時間。</p>
+                                <ol class="d3-toyama-timeline">
+                                    <li><span class="d3-toyama-time">08:00–09:30</span><strong>① NEON HOTEL → ② 金澤站 → ③ 富山站 → ④ 玻璃美術館</strong><p>步行到金澤站，搭北陸新幹線約 22–23 分鐘到富山。轉乘往南富山的市內電車約 12 分鐘，於「西町」下車後步行約 1 分鐘。</p></li>
+                                    <li><span class="d3-toyama-time">09:30–11:30</span><strong>④ 富山市玻璃美術館</strong><p>參觀常設展和 6 樓玻璃藝術花園；之後在西町附近午餐。</p></li>
+                                    <li><span class="d3-toyama-time">11:30–13:00</span><strong>午餐 → ⑤ 富山市科學博物館</strong><p>從「西町」搭往南富山的市內電車至「西中野」，向西步行約 7 分鐘（約 590 公尺）。厚雪可改搭計程車。建議提早到館購買／領取星象劇場票，當日額滿即止。</p></li>
+                                    <li><span class="d3-toyama-time">13:00–15:30</span><strong>⑤ 科學博物館</strong><p>先看展示，再於 <b>13:30</b> 欣賞《名探偵コナン》星象劇場（約 45 分鐘）；結束後繼續參觀。</p></li>
+                                    <li><span class="d3-toyama-time">15:30–17:00</span><strong>⑤ → ③ 富山站 → ⑥ 環水公園</strong><p>步行回西中野，搭市內電車往富山站；由富山站北口步行約 9 分鐘到環水公園。</p></li>
+                                    <li><span class="d3-toyama-time">17:00–18:00</span><strong>⑥ 富岩運河環水公園</strong><p>17:00 開始點燈，欣賞天門橋及運河燈飾。若風雪太大，略過公園，在富山站用餐購物即可。</p></li>
+                                    <li><span class="d3-toyama-time">18:00 之後</span><strong>⑥ → ③ 富山站 → ② 金澤站 → ① 旅館</strong><p>步行約 9 分鐘回富山站，用餐或搭新幹線（約 22–23 分鐘）回金澤，再步行回旅館；班次出發前再確認。</p></li>
+                                </ol>
+                                <div class="rounded-lg border border-blue-100 bg-blue-50/50 p-3 text-sm space-y-1">
+                                    <h5 class="font-bold text-kanazawa-dark">交通票券</h5>
+                                    <p><strong>新幹線：</strong>金澤⇄富山，自由席成人單程 ¥2,860、來回 ¥5,720；自由席搭「つるぎ／はくたか」，「かがやき」全車指定席。</p>
+                                    <p><strong>市內電車：</strong>預計搭 3 次，可比較單次票與市內電車一日券（成人 ¥650、小兒 ¥330；路面電車全線及電鐵富山至南富山間）。</p>
+                                </div>
                             <details id="d3-toyama-osm" class="border border-blue-100 rounded-lg bg-white">
                                 <summary class="cursor-pointer px-3 py-2 font-semibold text-sm text-kanazawa-blue">OpenStreetMap｜飯店 → 富山一日遊</summary>
                                 <div class="px-3 pb-3 space-y-2">
@@ -605,6 +627,7 @@
                                     <a href="./d3_toyama_osm_map.html?v=1" target="_blank" rel="noopener" class="inline-block font-semibold underline text-kanazawa-blue">另開全螢幕地圖 ➔</a>
                                 </div>
                             </details>
+                            </section>
                             <h4 class="font-serif font-bold text-lg text-kanazawa-dark">景點比較｜1/22（五）</h4>
                             <p class="text-xs text-gray-500">依預定順序；表內時間為日本時間，手機可左右滑動。</p>
                             <div class="d3-toyama-table" tabindex="0" role="region" aria-label="富山景點開館、休館日期及票價比較">
@@ -635,20 +658,12 @@
                                 </tbody>
                               </table>
                             </div>
-                            <div class="rounded-lg border border-blue-100 bg-white p-3 space-y-2">
-                                <h5 class="font-bold text-kanazawa-dark">景點之間如何移動</h5>
-                                <ol class="space-y-2 text-sm" style="list-style:decimal;padding-left:1.25rem">
-                                    <li>NEON HOTEL 步行至金澤站，搭新幹線到富山站。</li>
-                                    <li>富山站搭往南富山的市內電車約 12 分，到「西町」下車，步行約 1 分鐘至玻璃美術館。</li>
-                                    <li>從西町搭電車往南富山到「西中野」，向西步行約 7 分鐘（約 590 公尺）至科學博物館。厚雪時可改搭計程車。</li>
-                                    <li>科學博物館回西中野，搭電車返回富山站，再由北口步行約 9 分鐘至環水公園。玩完回富山站搭新幹線返金澤、回旅館。</li>
-                                </ol>
-                            </div>
+
                             <div class="rounded-lg border border-blue-100 bg-white p-3 space-y-2 text-sm">
                                 <h5 class="font-bold text-kanazawa-dark">需要特別留意</h5>
                                 <p><strong>玻璃美術館：</strong>企畫展「フィンランド スピリット サウナ」成人 ¥1,200（含常設展）；有展覽更換臨時休館可能。</p>
                                 <p><strong>科學博物館：</strong>1/22 13:30《名探偵コナン》為日文場，45 分鐘全自動投影（星空導覽約 12 分鐘、影片約 30 分鐘）；當日先到先得，額滿即止，非團體專用場。不看星象劇場亦同價，成人第二回起每回加 ¥210。</p>
-                                <p><strong>環水公園：</strong>若風雪太大直接跳過，留在富山站吃飯購物，再返金澤。</p>
+                                
                                 <p><strong>票價小提醒：</strong>兩館常設展成人合計 ¥730，可比較富山市博物館等三日共通券 ¥700（玻璃館常設展適用；科學館星象劇場權益購票時再確認）。</p>
                             </div>
                             <p class="text-[11px] text-gray-500 leading-relaxed border-t border-blue-100 pt-2">
