@@ -818,9 +818,14 @@
                 <p class="text-sm text-gray-600">整理好行前必備事項，點擊勾選協助確認：</p>
             </div>
 
+            <div class="bg-amber-50 p-5 rounded-2xl shadow-sm border border-amber-200 space-y-3" id="pending-checks"><h4 class="font-serif font-bold text-lg text-kanazawa-red border-b pb-2"><i class="fa-solid fa-circle-question"></i> 待確認事項</h4><p class="text-xs text-gray-600">目前尚無法確認的資訊，完成核對後勾選。勾選記錄保存在本瀏覽器。</p><ul class="space-y-3 text-sm text-gray-700"><li class="flex items-start gap-2"><input id="pending-toyama-train" type="checkbox" class="pending-checkbox mt-1 rounded text-kanazawa-red focus:ring-kanazawa-red"><div><label for="pending-toyama-train" class="cursor-pointer"><strong>Day 3｜富山新幹線</strong><span class="block">1/22 出發前核對金澤往返富山的確切班次；自由席可現場買，指定席另行購票。</span></label><a class="text-kanazawa-blue underline text-xs" href="./transport_toyama.html#train" target="_blank" rel="noopener">購票與班次指南 ↗</a></div></li>
+<li class="flex items-start gap-2"><input id="pending-snow-open" type="checkbox" class="pending-checkbox mt-1 rounded text-kanazawa-red focus:ring-kanazawa-red"><div><label for="pending-snow-open" class="cursor-pointer"><strong>Day 3｜兩座雪場營運</strong><span class="block">1/21–1/22 確認 IOX-AROSA、醫王山的積雪、兒童玩雪區及設施開放；僅在適合時選雪場。</span></label><a class="text-kanazawa-blue underline text-xs" href="https://iox-arosa.jp/" target="_blank" rel="noopener">IOX 官網 ↗</a>　<a class="text-kanazawa-blue underline text-xs" href="https://www.kanazawa-sports.jp/use/search/546/" target="_blank" rel="noopener">醫王山官網 ↗</a></div></li>
+<li class="flex items-start gap-2"><input id="pending-snow-taxi" type="checkbox" class="pending-checkbox mt-1 rounded text-kanazawa-red focus:ring-kanazawa-red"><div><label for="pending-snow-taxi" class="cursor-pointer"><strong>Day 3｜雪場回程交通</strong><span class="block">若選雪場，事先向旅館或計程車公司確認回程派車及語言協助；確認雪具租借，若要上課再確認課程。</span></label><a class="text-kanazawa-blue underline text-xs" href="./transport_taxi.html" target="_blank" rel="noopener">計程車指南 ↗</a></div></li>
+<li class="flex items-start gap-2"><input id="pending-pool" type="checkbox" class="pending-checkbox mt-1 rounded text-kanazawa-red focus:ring-kanazawa-red"><div><label for="pending-pool" class="cursor-pointer"><strong>Day 4｜美術館《泳池》地下區</strong><span class="block">1/23 日本時間 08:50 提醒、09:00 當日登記，2 大 2 小；另需展覽票。只選不影響 15:00 金箔的時段。</span></label><a class="text-kanazawa-blue underline text-xs" href="https://airwait.jp/WCSP/storeDetail/?storeNo=AKR5190068676" target="_blank" rel="noopener">當日登記 ↗</a></div></li></ul></div>
+
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-200 space-y-3">
-                    <h4 class="font-serif font-bold text-lg text-kanazawa-red border-b pb-2"><i class="fa-solid fa-ticket"></i> 必做預約與體驗事項</h4>
+                    <h4 class="font-serif font-bold text-lg text-kanazawa-red border-b pb-2"><i class="fa-solid fa-ticket"></i> 已確認的預約與體驗事項</h4>
                     <ul class="space-y-2 text-sm text-gray-700">
                         <li class="flex items-center gap-2">
                             <input type="checkbox" class="rounded text-kanazawa-red focus:ring-kanazawa-red">
@@ -830,14 +835,8 @@
                             <input type="checkbox" class="rounded text-kanazawa-red focus:ring-kanazawa-red">
                             <span><strong>D4 今井金箔總店體驗：已確認改期</strong>（2027/01/23 15:00，日本時間；保存預約資訊並核對報到要求）</span>
                         </li>
-                        <li class="flex items-center gap-2">
-                            <input type="checkbox" class="rounded text-kanazawa-red focus:ring-kanazawa-red">
-                            <span><strong>IOX-AROSA 來回交通、雪具與課程確認</strong>（依 Day 3 三種玩法與天候狀況選擇）</span>
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <input type="checkbox" class="rounded text-kanazawa-red focus:ring-kanazawa-red">
-                            <span><strong>21世紀美術館《泳池》地下區規則確認</strong>（日本時間 08:50 提醒、09:00 當日登記；另需展覽票）</span>
-                        </li>
+                        
+                        
                     </ul>
                 </div>
 
@@ -1023,6 +1022,12 @@
         window.addEventListener('DOMContentLoaded', () => {
             restoreProgress();
             updateProgress();
+            document.querySelectorAll('.pending-checkbox').forEach(cb => {
+                try { cb.checked = localStorage.getItem('kanazawa-2027-' + cb.id) === 'true'; } catch (_) {}
+                cb.addEventListener('change', () => {
+                    try { localStorage.setItem('kanazawa-2027-' + cb.id, String(cb.checked)); } catch (_) {}
+                });
+            });
             revealDay3Anchor();
         });
     </script>
