@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>金澤旅遊｜列印／PDF 匯出</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9ecef;color:#1c252b;font-family:"Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.5;font-size:14px}
+.toolbar{position:sticky;top:0;z-index:4;background:#263745;color:white;padding:12px;box-shadow:0 1px 4px #8885}.toolbar-inner{max-width:850px;margin:auto;display:flex;align-items:center;flex-wrap:wrap;gap:10px}.toolbar a{color:white}.toolbar label{display:flex;align-items:center;gap:4px;font-size:13px}.toolbar button{font:inherit;font-weight:700;background:white;color:#263745;border:1px solid #b8c0c5;border-radius:5px;padding:6px 12px;cursor:pointer}.toolbar button:disabled{opacity:.5;cursor:not-allowed}.toolbar p{width:100%;margin:0;font-size:12px;color:#d4e2eb}
+#document{max-width:210mm;margin:18px auto;padding:15mm;background:white;box-shadow:0 1px 8px #0002}h1{font-size:25px;line-height:1.2;margin:0 0 5px}h2{font-size:19px;border-bottom:1px solid #555;padding-bottom:4px;margin:19px 0 8px;break-after:avoid}h3{font-size:16px;margin:12px 0 4px;break-after:avoid}h4{font-size:14px;margin:9px 0 3px;break-after:avoid}h5{font-size:13px;margin:6px 0 2px;break-after:avoid}p{margin:3px 0 6px;orphans:2;widows:2}ul,ol{padding-left:20px;margin:4px 0 8px}li{margin:3px 0;break-inside:avoid}a{color:#263745;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}a.print-guide{font-size:.86em;margin-left:4px;white-space:normal}small,.muted{font-size:12px;color:#485057}dl{display:grid;grid-template-columns:6em 1fr;gap:3px 8px;margin:8px 0}dt{font-weight:bold}dd{margin:0}.document-title{border-bottom:2px solid #333;padding-bottom:10px}.day-header{break-after:avoid}.day-title{margin-top:0}.day-card{margin-top:18px}.trip-transport,.trip-spots{border:none;border-top:1px solid #999;padding:5px 0;margin:10px 0}.trip-heading{font-size:15px;margin:2px 0 6px}.trip-leg{display:grid;grid-template-columns:105px 1fr;gap:7px;border-bottom:1px solid #d5d7da;padding:4px 0;break-inside:avoid}.trip-leg time,.d3-toyama-time{font-weight:bold;font-variant-numeric:tabular-nums}.trip-leg > div > strong{display:block}.trip-leg p{margin:2px 0}.d3-toyama-timeline{padding-left:0;list-style:none}.d3-toyama-timeline li{border-bottom:1px solid #ddd;padding:4px 0}.d3-toyama-time{display:inline-block;margin-right:8px}.d3-plan{border-top:1px solid #888;margin:9px 0;padding-top:5px}.d3-plan>h3{font-size:16px}.print-detail{margin:5px 0}.spot-entry{border-bottom:1px solid #ddd;padding:5px 0;break-inside:avoid}.spot-meta{display:flex;flex-wrap:wrap;gap:8px;font-size:12px;font-weight:600}.print-check{font-family:Arial,sans-serif;white-space:nowrap;font-size:11px;color:#555}.print-check::before{content:"□ ";font-size:14px}.map-reference{padding:4px 0;font-size:12px}.map-reference a{margin:0 2px}.guide-section{margin:9px 0}.guide-section h2,.guide-section h3,.guide-section h4{break-after:avoid}.guide-section blockquote{border-left:2px solid #888;margin:6px 0;padding:5px 8px;break-inside:avoid}.guide-section .note{font-weight:600}table{border-collapse:collapse;width:100%;margin:6px 0 9px;font-size:12px;table-layout:fixed}th,td{border:1px solid #b5b5b5;padding:4px;vertical-align:top;overflow-wrap:anywhere;text-align:left}th{font-weight:bold;background:#f2f2f2}thead{display:table-header-group}tr{break-inside:avoid}caption{font-weight:bold;text-align:left}figure{margin:7px 0;break-inside:avoid}figure img{display:block;max-width:100%;max-height:100mm;height:auto;width:auto}figcaption{font-size:11px;color:#444}.appendix{margin:18px 0}.print-hidden{display:none!important}.notice{border:1px solid #999;padding:8px;margin:8px 0}.guide-header{border-top:1px solid #555;padding-top:4px}.source{font-size:11px;color:#555}.food-section,.checklist-section{margin:10px 0}.food-section article{border-bottom:1px solid #bbb;break-inside:avoid;padding:5px 0;margin:6px 0}.food-section section{margin:10px 0}.food-section section h3{border-bottom:1px solid #999;padding-bottom:3px}.checklist-section li{list-style:none}.checklist-section ul{padding-left:0}.page-count{font-size:12px}.map-text{font-size:12px;color:#454b50}
+@media(max-width:650px){#document{margin:0;padding:12px}.trip-leg{grid-template-columns:90px 1fr}table{font-size:11px}}
+@page{size:A4;margin:12mm 13mm 13mm}
+@media print{body{background:white;font-size:10.5pt;line-height:1.38;color:#111}.toolbar,.screen-only{display:none!important}#document{margin:0;max-width:none;width:auto;padding:0;box-shadow:none}h1{font-size:20pt}h2{font-size:15pt}h3{font-size:12.5pt}h4{font-size:11pt}.trip-leg{grid-template-columns:25mm 1fr;gap:2mm}table{font-size:9pt}a{color:inherit}a.print-guide{text-decoration:none}.day-card{break-before:page;margin:0}.day-card.first-day{break-before:auto;margin-top:10px}.day-card h2{margin-top:0}.d3-plan{break-before:auto}.appendix{break-before:page;margin:0}.guide-section{break-inside:auto}.guide-section h2{font-size:13pt}.spot-entry,.trip-leg,figure,tr,blockquote{break-inside:avoid}.guide-section blockquote{overflow-wrap:anywhere}.print-detail{break-inside:auto}.map-reference{font-size:9pt}.map-text{font-size:9pt}small,.muted,.source{font-size:9pt}.guide-header{break-after:avoid} .print-hidden{display:none!important}}
+</style>
+</head><body>
+<div class="toolbar"><div class="toolbar-inner"><a href="./index.html">← 回行程</a><button id="print-button" disabled>列印／另存 PDF</button><label><input type="checkbox" id="include-guides" checked> 交通指南附錄</label><label><input type="checkbox" id="include-checklist" checked> 行前清單</label><label><input type="checkbox" id="include-food"> 美食與伴手禮</label><label><input type="checkbox" id="include-image"> 玩雪區位置圖</label><p>使用 A4 白底格式；所有摺疊行程自動展開。不依目前畫面的分頁或打卡篩選。欲匯出 PDF，列印時選「另存為 PDF」。</p></div></div>
+<main id="document" aria-live="polite"><p id="loading">正在讀取最新行程與交通指南……</p></main>
+<script>
+"use strict";
+const main=document.getElementById("document"), btn=document.getElementById("print-button");
+const state={failed:[],ready:false};
+const allowedGuide=/^transport_[a-z]+\.html$/;
+const base=new URL("./",location.href);
+function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
+function txt(n){return (n?.textContent||"").replace(/\s+/g," ").trim()}
+async function getDoc(path){const r=await fetch(new URL(path,base),{cache:"no-store"});if(!r.ok)throw Error(path+" HTTP "+r.status);return new DOMParser().parseFromString(await r.text(),"text/html")}
+function ref(href,label){const a=el("a","",label);a.href=new URL(href,base).href;a.target="_blank";a.rel="noopener";return a}
+function linkMap(n){const f=n.querySelector("iframe[src]"), p=el("p","map-reference");p.append(el("strong","","地圖："),ref(f.getAttribute("src"),txt(n.querySelector("summary"))||"互動路線"),el("span","","（PDF 可點開；紙本請依交通時間軸的站點順序）"));return p}
+function clean(source){
+ const n=document.importNode(source,true);
+ n.querySelectorAll("script,style,link,nav,button,i,svg,video,audio").forEach(x=>x.remove());
+ n.querySelectorAll("details").forEach(d=>{
+   if(d.querySelector(":scope > div > iframe") || d.querySelector(":scope > iframe")){d.replaceWith(linkMap(d));return;}
+   const t=d.querySelector(":scope > summary");const box=el("div",d.classList.contains("d3-plan")?"d3-plan":"print-detail");
+   if(t){box.append(el(d.classList.contains("d3-plan")?"h3":"h4","",txt(t)));t.remove();}
+   while(d.firstChild)box.append(d.firstChild);d.replaceWith(box);
+ });
+ n.querySelectorAll("iframe").forEach(f=>{const p=el("p","map-reference");p.append(ref(f.getAttribute("src"),f.title||"地圖"));f.replaceWith(p)});
+ n.querySelectorAll("input[type=checkbox]").forEach(ck=>{const x=el("span","print-check","");ck.replaceWith(x)});
+ n.querySelectorAll("[class]").forEach(x=>{
+   const c=[...x.classList];let keep=c.filter(k=>["trip-transport","trip-spots","trip-heading","trip-leg","d3-toyama-timeline","d3-toyama-time","d3-plan","print-detail","map-reference","print-check","note","small","guide-section"].includes(k));
+   if(c.includes("relative")&&c.includes("pl-8"))keep.push("spot-entry");
+   if(c.includes("flex")&&c.includes("justify-between")&&x.closest(".spot-entry"))keep.push("spot-meta");
+   if(c.includes("absolute")){x.remove();return}
+   if(c.includes("text-xs")||c.includes("text-\u005b11px\u005d"))keep.push("muted");
+   x.className=keep.join(" ");
+ });
+ for(const x of [n,...n.querySelectorAll("*")]){
+   for(const a of [...x.attributes])if(/^on/i.test(a.name)||a.name==="style"||a.name==="hidden"||a.name==="tabindex")x.removeAttribute(a.name);
+   // Guide anchors are prefixed below; no original IDs needed by the print controls.
+ }
+ n.querySelectorAll("a[href]").forEach(a=>{
+  const h=a.getAttribute("href");if(!h||h.startsWith("#"))return;
+  try{const u=new URL(h,base),f=u.pathname.split("/").pop();
+   if(u.origin===base.origin&&allowedGuide.test(f)){a.className="print-guide";a.dataset.guide=f;a.dataset.section=u.hash.slice(1);a.href=u.href;a.textContent=txt(a).replace(/\s*↗$/,"");}
+   else{a.href=u.href;a.target="_blank";a.rel="noopener"}
+  }catch(e){}
+ });
+ n.querySelectorAll("img").forEach(img=>{const p=el("p","map-text");p.append(el("strong","","位置說明："),document.createTextNode(img.alt||"靜態位置圖"));const a=img.closest("a");const fig=img.closest("figure");if(fig){fig.classList.add("optional-map-image");fig.before(p);const url=img.getAttribute("src");if(url) p.append(document.createTextNode(" "),ref(url,"原圖"));img.loading="eager";img.removeAttribute("width");img.removeAttribute("height");}else img.replaceWith(p);});
+ return n;
+}
+function makeDay(src,i){
+ const a=el("article","day-card"+(i===0?" first-day":""));
+ const header=src.querySelector(":scope > div:first-child");
+ const time=txt(header?.querySelector("span")),title=txt(header?.querySelector("h3"));
+ const cap=el("div","day-header");cap.append(el("h2","day-title",time+"｜"+title));
+ // Keep the short date/title but avoid reprinting the decorative banner and its summary.
+ a.append(cap);
+ [...src.children].slice(1).forEach(c=>a.append(clean(c)));return a;
+}
+function prefixIDs(root,p){for(const x of [root,...root.querySelectorAll("[id]")])if(x.id)x.id=p+x.id}
+function appendSection(root,doc,selector,id,title,cls){
+ const src=doc.querySelector(selector);if(!src)return;
+ const wrap=el("section","appendix "+cls);wrap.id=id;wrap.append(el("h2","",title));
+ [...src.children].slice(1).forEach(c=>wrap.append(clean(c)));root.append(wrap);
+}
+function updateOptions(){
+ for(const [id,selector] of [["include-guides","#guide-appendix"],["include-checklist","#checklist-appendix"],["include-food","#food-appendix"]]){
+   const e=document.querySelector(selector);if(e)e.classList.toggle("print-hidden",!document.getElementById(id).checked);
+ }
+ document.querySelectorAll(".optional-map-image").forEach(x=>x.classList.toggle("print-hidden",!document.getElementById("include-image").checked));
+ document.querySelectorAll("a.print-guide").forEach(a=>{
+  const f=a.dataset.guide,p="appendix-"+f.replace(".html","")+"-";
+  const key=a.dataset.section?p+a.dataset.section:"appendix-"+f.replace(".html","");
+  if(document.getElementById("include-guides").checked&&document.getElementById(key)){a.href="#"+key;a.removeAttribute("target");}
+  else{a.href=new URL(f+(a.dataset.section?"#"+a.dataset.section:""),base).href;a.target="_blank";}
+ });
+}
+async function build(){
+ try{
+  const doc=await getDoc("index.html"),days=[...doc.querySelectorAll("#days-container .day-card")];if(days.length!==5)throw Error("讀到的行程不是完整五天");
+  main.replaceChildren();
+  const title=el("header","document-title");title.append(el("h1","","金澤・白川鄉・富山｜五日旅行手冊"),el("p","muted","2027/01/20–01/24　｜　依最新行程網頁自動產生"));
+  const flights=doc.querySelector("#tab-flight > div:nth-child(2)");if(flights){const rows=[...flights.children].map(c=>[...c.querySelectorAll("span.text-2xl")].map(txt).join(" → "));if(rows.length)title.append(el("p","",rows.map((v,i)=>(i?"回程 BR157 ":"去程 BR158 ")+v).join("　｜　")));}
+  title.append(el("p","source","時間以日本當地時間為主；航班起抵以各地時間為準。行程含未確認的班次與預約，請依文內標註。"));main.append(title);
+  const hotel=doc.querySelector("#days-container > aside");if(hotel){const b=el("section","hotel-info");b.append(el("h3","","住宿與報到"));const intro=hotel.querySelector(":scope > div:first-child p");if(intro)b.append(el("p","",txt(intro)));const info=hotel.querySelector(":scope > div:nth-child(2)");if(info){for(const part of info.querySelectorAll(":scope > section")){const copy=clean(part);copy.querySelectorAll("li").forEach(li=>{if(/停車位不可預約|飯店停車服務/.test(txt(li)))li.remove()});b.append(copy)}}main.append(b);}
+  days.forEach((d,i)=>main.append(makeDay(d,i)));
+  // Use the current page as the source of guide links, not a second manually maintained itinerary.
+  const files=[...new Set([...main.querySelectorAll("a.print-guide")].map(a=>a.dataset.guide))];
+  const guides=el("section","appendix");guides.id="guide-appendix";guides.append(el("h2","","附錄｜詳細交通指南（離線可讀）"));
+  const results=await Promise.all(files.map(async f=>{try{return [f,await getDoc(f)]}catch(e){return [f,null]}}));
+  for(const [f,d] of results){
+   const box=el("article","guide-section");box.id="appendix-"+f.replace(".html","");
+   if(!d){state.failed.push(f);box.append(el("h3","",f),el("p","notice","指南讀取失敗，請連網重新載入；不會將它冒充已匯出。"),ref(f,"開啟原指南"));guides.append(box);continue;}
+   box.append(el("h3","guide-header",txt(d.querySelector("h1"))));
+   for(const c of d.querySelectorAll("main > section")){const part=clean(c);part.classList.add("guide-section");prefixIDs(part,box.id+"-");box.append(part)}
+   guides.append(box);
+  }
+  main.append(guides);
+  appendSection(main,doc,"#tab-checklist","checklist-appendix","附錄｜行前準備與預約清單","checklist-section");
+  appendSection(main,doc,"#tab-gourmet","food-appendix","附錄｜美食與伴手禮","food-section");
+  const footer=el("p","source","來源：原旅遊行程網頁及其詳細交通指南。互動路線以文字及可點開連結呈現。列印前請確認最新班次和預約狀態。");main.append(footer);
+  if(state.failed.length){main.prepend(el("p","notice","部分交通指南無法載入（"+state.failed.join("、")+"）。請重新整理，或先取消交通指南附錄再列印。"));}
+  updateOptions();state.ready=true;btn.disabled=state.failed.length>0&&document.getElementById("include-guides").checked;
+ }catch(e){main.replaceChildren(el("p","notice","暫時無法讀取完整行程："+e.message+"。請重新整理再試，不會列印不完整的資料。"));btn.disabled=true;}
+}
+for(const id of ["include-guides","include-checklist","include-food","include-image"])document.getElementById(id).addEventListener("change",()=>{updateOptions();btn.disabled=!state.ready||(state.failed.length>0&&document.getElementById("include-guides").checked)});
+btn.addEventListener("click",async()=>{if(!state.ready)return;if(document.getElementById("include-image").checked)await Promise.all([...main.querySelectorAll(".optional-map-image img")].map(i=>i.decode().catch(()=>{})));window.print()});
+build();
+</script></body></html>
