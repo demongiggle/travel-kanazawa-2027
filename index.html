@@ -102,14 +102,8 @@
                     <button onclick="switchTab('flight')" id="nav-flight" class="tab-btn text-gray-300 hover:text-white px-3 py-2 text-sm font-medium transition-colors flex items-center gap-2">
                         <i class="fa-solid fa-plane"></i> 航班交通
                     </button>
-                    <button onclick="switchTab('ski')" id="nav-ski" class="tab-btn text-gray-300 hover:text-white px-3 py-2 text-sm font-medium transition-colors flex items-center gap-2">
-                        <i class="fa-solid fa-person-skiing"></i> 滑雪攻略
-                    </button>
                     <button onclick="switchTab('gourmet')" id="nav-gourmet" class="tab-btn text-gray-300 hover:text-white px-3 py-2 text-sm font-medium transition-colors flex items-center gap-2">
                         <i class="fa-solid fa-utensils"></i> 美食伴手禮
-                    </button>
-                    <button onclick="switchTab('budget')" id="nav-budget" class="tab-btn text-gray-300 hover:text-white px-3 py-2 text-sm font-medium transition-colors flex items-center gap-2">
-                        <i class="fa-solid fa-calculator"></i> 預算試算
                     </button>
                     <button onclick="switchTab('checklist')" id="nav-checklist" class="tab-btn text-gray-300 hover:text-white px-3 py-2 text-sm font-medium transition-colors flex items-center gap-2">
                         <i class="fa-solid fa-clipboard-check"></i> 行前清單
@@ -134,14 +128,8 @@
             <button onclick="switchTab('flight')" id="mob-nav-flight" class="flex-1 py-2 text-center text-gray-400 font-medium whitespace-nowrap px-3">
                 <i class="fa-solid fa-plane block text-base mb-0.5"></i>航班交通
             </button>
-            <button onclick="switchTab('ski')" id="mob-nav-ski" class="flex-1 py-2 text-center text-gray-400 font-medium whitespace-nowrap px-3">
-                <i class="fa-solid fa-person-skiing block text-base mb-0.5"></i>滑雪
-            </button>
             <button onclick="switchTab('gourmet')" id="mob-nav-gourmet" class="flex-1 py-2 text-center text-gray-400 font-medium whitespace-nowrap px-3">
                 <i class="fa-solid fa-utensils block text-base mb-0.5"></i>美食
-            </button>
-            <button onclick="switchTab('budget')" id="mob-nav-budget" class="flex-1 py-2 text-center text-gray-400 font-medium whitespace-nowrap px-3">
-                <i class="fa-solid fa-calculator block text-base mb-0.5"></i>預算
             </button>
             <button onclick="switchTab('checklist')" id="mob-nav-checklist" class="flex-1 py-2 text-center text-gray-400 font-medium whitespace-nowrap px-3">
                 <i class="fa-solid fa-clipboard-check block text-base mb-0.5"></i>清單
@@ -784,42 +772,6 @@
             </div>
         </section>
 
-        <!-- ================= TAB 3: SKI GUIDE ================= -->
-        <section id="tab-ski" class="tab-content hidden space-y-6">
-            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
-                <h3 class="text-2xl font-serif font-bold text-kanazawa-blue mb-2"><i class="fa-solid fa-person-skiing text-kanazawa-blue"></i> Day 3 滑雪場攻略（IOX-AROSA）</h3>
-                <p class="text-sm text-gray-600">若 Day 3 選擇 IOX-AROSA，先確認巴士班次與回程計程車，再安排雪具與課程。</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-blue-200 space-y-4">
-                    <h4 class="font-serif font-bold text-lg text-kanazawa-blue border-b pb-2"><i class="fa-solid fa-mountain"></i> IOX-AROSA 滑雪場概況</h4>
-                    <ul class="text-sm text-gray-700 space-y-2">
-                        <li>• <strong>地點：</strong> 富山縣南礪市（距離金澤車程約 45 分鐘）</li>
-                        <li>• <strong>交通：</strong>不假設有固定直達大眾運輸；預約接駁／包車，前一天確認營業、道路與集合點。</li>
-                        <li>• <strong>特色：</strong> 擁有 8 條多元雪道、6 人座箱型纜車、瑞士木屋風格纜車站與兒童雪上樂園。</li>
-                        <li>• <strong>租借費用參考：</strong>
-                            <div class="text-xs text-gray-500 mt-1 pl-3 bg-blue-50 p-2 rounded">
-                                - 雪具套裝 (Ski/Board + 襪/鞋/桿): 約 ¥4,500 ~ ¥5,500<br>
-                                - 雪衣雪褲套裝: 約 ¥3,500 ~ ¥4,500<br>
-                                - 纜車一日券: 約 ¥4,200 ~ ¥4,800
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 space-y-4">
-                    <h4 class="font-serif font-bold text-lg text-kanazawa-dark border-b pb-2"><i class="fa-solid fa-vest"></i> 滑雪必備穿著穿搭建議</h4>
-                    <ul class="text-sm text-gray-700 space-y-2">
-                        <li>• <strong>內層：</strong> 排汗發熱衣（切勿穿純棉衣服，流汗易發冷）。</li>
-                        <li>• <strong>中層：</strong> 刷毛衣或輕薄羽絨背心。</li>
-                        <li>• <strong>外層：</strong> 防水透氣雪衣雪褲（雪場租借即可）。</li>
-                        <li>• <strong>配件必備：</strong> 防水滑雪手套、保暖毛帽、防紫外線雪鏡 (Goggles) 與長版厚雪襪。</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
         <!-- ================= TAB 4: GOURMET & SOUVENIR ================= -->
         <section id="tab-gourmet" class="tab-content hidden space-y-6">
             <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
@@ -845,61 +797,6 @@
                     <span class="text-xs bg-yellow-100 text-yellow-800 font-bold px-2.5 py-0.5 rounded">D4 必買伴手禮</span>
                     <h4 class="font-serif font-bold text-lg text-kanazawa-dark">烏雞庵 金箔烏骨雞蛋糕</h4>
                     <p class="text-sm text-gray-600">使用稀有烏骨雞蛋製作，口感濃厚扎實，頂層撒上滿滿金箔，包裝高雅。</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- ================= TAB 5: BUDGET CALCULATOR ================= -->
-        <section id="tab-budget" class="tab-content hidden space-y-6">
-            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
-                <h3 class="text-2xl font-serif font-bold text-kanazawa-dark mb-2"><i class="fa-solid fa-calculator text-kanazawa-gold"></i> 旅遊預算與花費估算器</h3>
-                <p class="text-sm text-gray-600">估算您 5天4夜 在金澤（含滑雪與合掌村）的各項開銷（預設以 1 JPY ≈ 0.21 TWD 匯率換算）。</p>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div class="lg:col-span-2 bg-white p-6 rounded-2xl shadow-sm border border-gray-200 space-y-4">
-                    <h4 class="font-bold border-b border-gray-200 pb-2 text-kanazawa-slate">填寫估算金額 (日圓 JPY)</h4>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-                        <div>
-                            <label class="block text-gray-600 font-medium mb-1">🏨 金澤車站飯店 (4晚總計)</label>
-                            <input type="number" id="calc-hotel" value="45000" oninput="calculateBudget()" class="w-full border border-gray-300 rounded-lg p-2.5 outline-none">
-                        </div>
-                        <div>
-                            <label class="block text-gray-600 font-medium mb-1">🚌 交通 (機場巴士/合掌村/公車)</label>
-                            <input type="number" id="calc-transport" value="11000" oninput="calculateBudget()" class="w-full border border-gray-300 rounded-lg p-2.5 outline-none">
-                        </div>
-                        <div>
-                            <label class="block text-gray-600 font-medium mb-1">⛷️ 滑雪開銷 (雪具租借+纜車券)</label>
-                            <input type="number" id="calc-ski" value="12000" oninput="calculateBudget()" class="w-full border border-gray-300 rounded-lg p-2.5 outline-none">
-                        </div>
-                        <div>
-                            <label class="block text-gray-600 font-medium mb-1">🍣 美食餐飲 (5天總計)</label>
-                            <input type="number" id="calc-food" value="28000" oninput="calculateBudget()" class="w-full border border-gray-300 rounded-lg p-2.5 outline-none">
-                        </div>
-                        <div>
-                            <label class="block text-gray-600 font-medium mb-1">🎟️ 門票與金箔 DIY 體驗</label>
-                            <input type="number" id="calc-tickets" value="6000" oninput="calculateBudget()" class="w-full border border-gray-300 rounded-lg p-2.5 outline-none">
-                        </div>
-                        <div>
-                            <label class="block text-gray-600 font-medium mb-1">🛍️ 購物伴手禮</label>
-                            <input type="number" id="calc-shopping" value="18000" oninput="calculateBudget()" class="w-full border border-gray-300 rounded-lg p-2.5 outline-none">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-kanazawa-slate text-white p-6 rounded-2xl shadow-lg border border-kanazawa-gold flex flex-col justify-between space-y-6">
-                    <div>
-                        <span class="text-xs text-kanazawa-goldlight uppercase tracking-wider font-bold">當地估算總支出</span>
-                        <div class="mt-2">
-                            <span class="text-3xl lg:text-4xl font-serif font-bold text-kanazawa-goldlight" id="total-jpy">¥120,000</span>
-                            <span class="text-xs text-gray-300 block mt-1">日圓 JPY</span>
-                        </div>
-                        <div class="mt-4 pt-4 border-t border-gray-700">
-                            <span class="text-2xl lg:text-3xl font-serif font-bold text-white" id="total-twd">NT$ 25,200</span>
-                            <span class="text-xs text-gray-300 block mt-1">約新台幣 (未含機票)</span>
-                        </div>
-                    </div>
                 </div>
             </div>
         </section>
@@ -1102,21 +999,6 @@
             if (valSpan) valSpan.innerText = completed;
         }
 
-        function calculateBudget() {
-            const hotel = parseFloat(document.getElementById('calc-hotel').value) || 0;
-            const transport = parseFloat(document.getElementById('calc-transport').value) || 0;
-            const ski = parseFloat(document.getElementById('calc-ski').value) || 0;
-            const food = parseFloat(document.getElementById('calc-food').value) || 0;
-            const tickets = parseFloat(document.getElementById('calc-tickets').value) || 0;
-            const shopping = parseFloat(document.getElementById('calc-shopping').value) || 0;
-
-            const totalJpy = hotel + transport + ski + food + tickets + shopping;
-            const totalTwd = Math.round(totalJpy * 0.21);
-
-            document.getElementById('total-jpy').innerText = '¥' + totalJpy.toLocaleString();
-            document.getElementById('total-twd').innerText = 'NT$ ' + totalTwd.toLocaleString();
-        }
-
         function revealDay3Anchor() {
             const id = window.location.hash.slice(1);
             if (!id) return;
@@ -1130,7 +1012,6 @@
         window.addEventListener('hashchange', revealDay3Anchor);
         window.addEventListener('DOMContentLoaded', () => {
             restoreProgress();
-            calculateBudget();
             updateProgress();
             revealDay3Anchor();
         });
