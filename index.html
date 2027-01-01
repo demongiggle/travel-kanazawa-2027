@@ -24,6 +24,18 @@
         ::-webkit-scrollbar-track { background: #FAF8F5; }
         ::-webkit-scrollbar-thumb { background: #C5A059; border-radius: 3px; }
 
+
+        /* Daily transportation and sightseeing are separate, scannable sections. */
+        .trip-transport { background:#f2f7fc; border:1px solid #cbddeb; border-radius:12px; padding:14px; display:grid; gap:12px; }
+        .trip-heading { font-size:17px; font-weight:700; color:#1b4965; display:flex; align-items:center; gap:8px; }
+        .trip-spots { border:1px solid #e6e2d8; border-radius:12px; padding:14px; background:#fff; display:grid; gap:16px; }
+        .trip-spots .trip-heading { color:#5c4624; }
+        .trip-leg { display:grid; grid-template-columns:minmax(82px,auto) 1fr; gap:10px; padding:9px 0; border-bottom:1px solid #dce7f0; font-size:13px; line-height:1.55; }
+        .trip-leg:last-child { border-bottom:0; }
+        .trip-leg time { font-variant-numeric:tabular-nums; font-weight:700; color:#1b4965; }
+        .trip-leg strong { display:block; color:#1b4965; margin-bottom:3px; }
+        .trip-leg p { color:#435367; }
+        @media(max-width:480px){.trip-transport,.trip-spots{padding:11px}.trip-leg{grid-template-columns:1fr;gap:3px}}
         /* Day 3: three collapsed, comparable itinerary options */
         .d3-plan-list { display: grid; gap: 12px; }
         .d3-plan { border: 1px solid var(--d3-border); border-radius: 14px; background: var(--d3-bg); scroll-margin-top: 90px; }
@@ -297,7 +309,7 @@
                     </div>
 
                     <div class="p-4 sm:p-6 space-y-6">
-                        <!-- Timeline Entry 0 (Flight & Transit) -->
+                        <section class="trip-transport"><h4 class="trip-heading"><i class="fa-solid fa-route" aria-hidden="true"></i>交通移動</h4><p class="text-xs text-gray-600">依移動順序；時間為當地時間，步行為估計，雪天與候車須另留餘裕。</p><div><div class="trip-leg"><time>06:35–12:30</time><div><strong>桃園 → 小松 → 金澤站</strong><p>BR158 10:25 抵達小松。直達巴士約 40 分鐘／機場接駁＋IR 火車，詳見上方兩種方案。</p></div></div><div class="trip-leg"><time>12:00–13:30</time><div><strong>金澤站西口 → Hotel Kanazawa</strong><p>步行穿過車站約 470 公尺、6–10 分鐘；寄放行李、大衣，告知入住 NEON HOTEL。</p></div></div><div class="trip-leg"><time>14:00–17:00</time><div><strong>金澤站 → 東茶屋街（彈性）</strong><p>東口 7 號月台搭右環 RL 至「橋場町」，約 10–12 分鐘，下車再走約 3–5 分鐘（約 300–400 公尺，估計）。回程搭往金澤站方向的巴士或計程車。<a class="underline text-kanazawa-blue" href="https://www.hokutetsu.co.jp/tourism-bus/castle-town" target="_blank" rel="noopener">周遊巴士官網</a></p></div></div><div class="trip-leg"><time>15:00–21:00</time><div><strong>Hotel Kanazawa 報到 → NEON HOTEL</strong><p>回櫃檯辦理入住、取行李。兩旅館間道路約 470 公尺、步行 6–10 分鐘；拉行李遇雪可搭計程車。</p></div></div><div class="trip-leg"><time>晚餐後</time><div><strong>金澤站／香林坊 → NEON HOTEL</strong><p>金澤站東口附近走回約 0.5–0.8 公里、8–15 分鐘（估計）；香林坊較遠，優先搭公車或計程車。</p></div></div></div><details><summary class="cursor-pointer text-sm text-kanazawa-blue font-bold">航班與機場轉乘原始時間</summary><!-- Timeline Entry 0 (Flight & Transit) -->
                         <div class="relative pl-8 border-l-2 border-kanazawa-gold/50 space-y-2">
                             <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-kanazawa-red border-2 border-white"></div>
                             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -310,7 +322,7 @@
                             </p>
                         </div>
 
-                        <!-- Timeline Entry 1 -->
+                        </details></section><section class="trip-spots"><h4 class="trip-heading"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>景點介紹與注意事項</h4><!-- Timeline Entry 1 -->
                         <div class="relative pl-8 border-l-2 border-kanazawa-gold/50 space-y-2">
                             <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-kanazawa-gold border-2 border-white"></div>
                             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -323,7 +335,7 @@
                                 <span>車站飯店寄放行李 & 鼓門巡禮 + 午餐</span>
                             </h4>
                             <p class="text-sm text-gray-600">
-                                先至 <strong>Hotel Kanazawa（JR 金澤站步行 1 分鐘）</strong>寄放行李和大衣，並告知入住 Neon Hotel。Neon Hotel 的面對面報到時段為 15:00–21:00，請在當日行程空檔返回櫃檯完成手續。之後可欣賞金澤地標「鼓門」與玻璃穹頂「款待巨蛋」，並在車站內「百番街 Rinto / Anto」享用午餐。
+                                寄放行李後可欣賞金澤地標「鼓門」與玻璃穹頂「款待巨蛋」，並在車站內「百番街 Rinto / Anto」享用午餐。
                             </p>
                         </div>
 
@@ -341,7 +353,7 @@
                                 <span class="text-xs bg-amber-100 text-amber-800 font-sans px-2 py-0.5 rounded">傳統木造茶屋</span>
                             </h4>
                             <p class="text-sm text-gray-600">
-                                東茶屋街散步與甜點依入境、交通及午餐進度彈性安排；若抵達較晚，可先回 Hotel Kanazawa 完成報到，再前往 NEON HOTEL 休息。
+                                東茶屋街散步與甜點依當天抵達時間彈性安排，不勉強趕行程。
                                 <br>• <strong>必吃甜點：</strong>至「箔一」品嚐奢華的整張食用金箔霜淇淋！
                             </p>
                         </div>
@@ -359,7 +371,7 @@
                             <p class="text-sm text-gray-600">
                                 前往香林坊或金澤站周邊，品嚐高湯燉煮的金澤關東煮（車麩、高知大根、蟹丸）或濃郁的金澤黑咖哩（Go! Go! Curry），暖胃迎接冬夜。
                             </p>
-                        </div>
+                        </div></section>
                     </div>
                 </div>
 
@@ -383,13 +395,13 @@
                         </details>
                     </div>
 
-                    <div class="p-4 sm:p-6 space-y-6">
+                    <div class="p-4 sm:p-6 space-y-6"><section class="trip-transport"><h4 class="trip-heading"><i class="fa-solid fa-route" aria-hidden="true"></i>交通移動</h4><p class="text-xs text-gray-600">依移動順序；時間為當地時間，步行為估計，雪天與候車須另留餘裕。</p><div><div class="trip-leg"><time>07:30</time><div><strong>NEON HOTEL → 金澤站西口 4 號</strong><p>約 0.94 公里；平路抓 15–20 分鐘，雪天、行李或小孩走不動時改計程車。 07:55 前到月台。</p></div></div><div class="trip-leg"><time>08:10–09:25</time><div><strong>高速巴士去程</strong><p>已預約，電子票上車。</p></div></div><div class="trip-leg"><time>09:25 後</time><div><strong>巴士總站 → 和田家／合掌村</strong><p>約 320 公尺、步行 4–7 分鐘（雪天更久）；村內景點步行即可。</p></div></div><div class="trip-leg"><time>上午優先</time><div><strong>合掌村 → 荻町城跡展望台</strong><p>搭展望台接駁巴士，單程 ¥300 現金；通常約 20 分鐘一班，中午有空檔。雪地上坡不勉強走；停駛就略過。<a class="underline text-kanazawa-blue" href="https://www.vill.shirakawa.lg.jp/1952.htm" target="_blank" rel="noopener">展望台接駁時刻表</a></p></div></div><div class="trip-leg"><time>15:30 前</time><div><strong>回到白川鄉巴士總站</strong><p>保留等車、走雪路與洗手間時間。</p></div></div><div class="trip-leg"><time>15:55–17:20</time><div><strong>白川鄉 → 金澤站西口 4 號</strong><p>已預約；晚餐後回 NEON HOTEL，約 0.94 公里，或叫計程車。</p></div></div></div>
                         <div class="bg-amber-50 border-l-4 border-kanazawa-gold p-3 text-xs text-amber-900 rounded-r flex items-center gap-2">
                             <i class="fa-solid fa-bus text-lg text-kanazawa-gold"></i>
-                            <span><strong>交通提醒：</strong> 從<strong>金澤站西口（金澤港口）4 號月台</strong>搭乘高速巴士直達白川鄉（車程 1 小時 25 分）。以下班次皆為日本時間，<strong>去回程均已訂妥</strong>。備用查票入口：<a class="underline" href="https://www.japanbusonline.com/zh-tw/Detail/11900040002/1/4162027/4212032/">查去程</a>／<a class="underline" href="https://www.japanbusonline.com/zh-tw/Detail/11900040002/0/4212032/4162027/">查回程</a>。也可查看 <a class="underline" href="https://www.japanbusonline.com/zh-tw/CourseSearch/11900040002?AreaCd=417">Japan Bus Online 完整時刻表與訂票入口</a>。大雪可能延誤或停駛，當天先查公告。</span>
+                            <span><strong>交通提醒：</strong> 從<strong>金澤站西口（金澤港口）4 號月台</strong>搭乘高速巴士直達白川鄉（去程 1 小時 15 分、回程 1 小時 25 分）。以下班次皆為日本時間，<strong>去回程均已訂妥</strong>。備用查票入口：<a class="underline" href="https://www.japanbusonline.com/zh-tw/Detail/11900040002/1/4162027/4212032/">查去程</a>／<a class="underline" href="https://www.japanbusonline.com/zh-tw/Detail/11900040002/0/4212032/4162027/">查回程</a>。也可查看 <a class="underline" href="https://www.japanbusonline.com/zh-tw/CourseSearch/11900040002?AreaCd=417">Japan Bus Online 完整時刻表與訂票入口</a>。大雪可能延誤或停駛，當天先查公告。</span>
                         </div>
 
-                        <!-- Timeline Entry 1 -->
+                        <details><summary class="cursor-pointer text-sm font-bold text-kanazawa-blue">原訂車票時間及打卡</summary><!-- Timeline Entry 1 -->
                         <div class="relative pl-8 border-l-2 border-kanazawa-gold/50 space-y-2">
                             <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-kanazawa-gold border-2 border-white"></div>
                             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -404,7 +416,20 @@
                             </p>
                         </div>
 
-                        <!-- Timeline Entry 2 -->
+                        <!-- Timeline Entry 3 -->
+                        <div class="relative pl-8 border-l-2 border-kanazawa-gold/50 space-y-2">
+                            <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-kanazawa-gold border-2 border-white"></div>
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-xs font-bold bg-gray-100 text-gray-700 px-2 py-0.5 rounded">15:55 - 17:20</span>
+                                <label class="inline-flex items-center gap-1.5 text-xs text-gray-500 cursor-pointer">
+                                    <input type="checkbox" onchange="toggleSpot('d2-3')" id="d2-3" class="spot-checkbox rounded text-kanazawa-red focus:ring-kanazawa-red"> 打卡完成
+                                </label>
+                            </div>
+                            <h4 class="font-serif font-bold text-lg text-kanazawa-dark">搭乘巴士返回金澤站</h4>
+                            <p class="text-sm text-gray-600">
+                                15:55 從白川鄉巴士總站（荻町）上車，17:20 抵達金澤站西口 4 號月台。建議 15:30 前回到白川鄉巴士總站。<strong>天候 Plan B：</strong>若高速巴士停駛，改為近江町市場＋兼六園／金澤城＋茶屋街市區行程；避免預付不可退活動。
+                            </p>
+                        </div></details></section><section class="trip-spots"><h4 class="trip-heading"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>景點介紹與注意事項</h4><!-- Timeline Entry 2 -->
                         <div class="relative pl-8 border-l-2 border-kanazawa-gold/50 space-y-2">
                             <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-kanazawa-gold border-2 border-white"></div>
                             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -416,25 +441,12 @@
                             <h4 class="font-serif font-bold text-lg text-kanazawa-dark">合掌村漫步、荻町城跡展望台 & 堆雪人玩雪</h4>
                             <p class="text-sm text-gray-600">
                                 • <strong>合掌造參觀：</strong>走訪傳統茅草屋頂建築「和田家」或「神田家」，感受地爐與歷史文化。<br>
-                                • <strong>展望台俯瞰：</strong>搭乘村內接駁車登上荻町城跡展望台，將銀白色的童話村落盡收眼底。<br>
-                                • <strong>玩雪體驗：</strong>在厚厚積雪中堆雪人、拍照打卡。中午享用熱騰騰的飛驒牛串燒、五平餅與朴葉味噌定食。
+                                • <strong>展望台俯瞰：</strong>到荻町城跡展望台，將銀白色的童話村落盡收眼底。<br>
+                                • <strong>玩雪體驗：</strong>若積雪與指定安全區域允許，可堆雪人、拍照打卡。中午享用熱騰騰的飛驒牛串燒、五平餅與朴葉味噌定食。
                             </p>
                         </div>
 
-                        <!-- Timeline Entry 3 -->
-                        <div class="relative pl-8 border-l-2 border-kanazawa-gold/50 space-y-2">
-                            <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-kanazawa-gold border-2 border-white"></div>
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <span class="text-xs font-bold bg-gray-100 text-gray-700 px-2 py-0.5 rounded">15:55 - 17:20</span>
-                                <label class="inline-flex items-center gap-1.5 text-xs text-gray-500 cursor-pointer">
-                                    <input type="checkbox" onchange="toggleSpot('d2-3')" id="d2-3" class="spot-checkbox rounded text-kanazawa-red focus:ring-kanazawa-red"> 打卡完成
-                                </label>
-                            </div>
-                            <h4 class="font-serif font-bold text-lg text-kanazawa-dark">搭乘巴士返回金澤站 ➔ 晚餐海鮮鍋/燒肉</h4>
-                            <p class="text-sm text-gray-600">
-                                15:55 從白川鄉巴士總站（荻町）上車，17:20 抵達金澤站西口 4 號月台。建議 15:30 前回到白川鄉巴士總站。晚餐前往車站周邊享用飛驒牛/能登牛燒肉，或加賀海鮮火鍋。<strong>天候 Plan B：</strong>若高速巴士停駛，改為近江町市場＋兼六園／金澤城＋茶屋街市區行程；避免預付不可退活動。
-                            </p>
-                        </div>
+                        <p class="text-sm text-gray-600"><strong>晚餐：</strong>金澤站附近飛驒牛／能登牛燒肉或加賀海鮮火鍋。</p></section>
                     </div>
                 </div>
 
@@ -454,16 +466,16 @@
                             <details id="d3-plan-toyama" class="d3-plan d3-plan-toyama">
                                 <summary class="d3-plan-summary"><span class="d3-plan-number">01</span><span class="d3-plan-label"><strong>富山一日遊</strong><small>玻璃美術館＋科學博物館＋環水公園 · 新幹線約 22–23 分鐘</small></span></summary>
                                 <div class="d3-plan-body space-y-4 text-sm text-gray-700 leading-relaxed">
-                            <section id="d3-toyama-transport" class="rounded-xl border border-blue-100 bg-white p-4 space-y-4">
-                                <h4 class="font-serif font-bold text-lg text-kanazawa-dark">交通與遊覽時間軸｜1/22（五）</h4>
+                            <section id="d3-toyama-transport" class="trip-transport">
+                                <h4 class="trip-heading"><i class="fa-solid fa-route" aria-hidden="true"></i>交通移動｜1/22（五）</h4>
                                 <p class="text-xs text-gray-500">以下為建議安排（日本時間），不是已訂車票或實際班次。以 13:30 星象劇場與 17:00 點燈為固定時間；交通預留冬季步行和等車時間。</p>
                                 <ol class="d3-toyama-timeline">
-                                    <li><span class="d3-toyama-time">08:00–09:30</span><strong>① NEON HOTEL → ② 金澤站 → ③ 富山站 → ④ 玻璃美術館</strong><p>步行到金澤站，搭北陸新幹線約 22–23 分鐘到富山。轉乘往南富山的市內電車約 12 分鐘，於「西町」下車後步行約 1 分鐘。</p></li>
-                                    <li><span class="d3-toyama-time">09:30–11:30</span><strong>④ 富山市玻璃美術館</strong><p>參觀常設展和 6 樓玻璃藝術花園；之後在西町附近午餐。</p></li>
-                                    <li><span class="d3-toyama-time">11:30–13:00</span><strong>午餐 → ⑤ 富山市科學博物館</strong><p>從「西町」搭往南富山的市內電車至「西中野」，向西步行約 7 分鐘（約 590 公尺）。厚雪可改搭計程車。建議提早到館購買／領取星象劇場票，當日額滿即止。</p></li>
-                                    <li><span class="d3-toyama-time">13:00–15:30</span><strong>⑤ 科學博物館</strong><p>先看展示，再於 <b>13:30</b> 欣賞《名探偵コナン》星象劇場（約 45 分鐘）；結束後繼續參觀。</p></li>
-                                    <li><span class="d3-toyama-time">15:30–17:00</span><strong>⑤ → ③ 富山站 → ⑥ 環水公園</strong><p>步行回西中野，搭市內電車往富山站；由富山站北口步行約 9 分鐘到環水公園。</p></li>
-                                    <li><span class="d3-toyama-time">17:00–18:00</span><strong>⑥ 富岩運河環水公園</strong><p>17:00 開始點燈，欣賞天門橋及運河燈飾。若風雪太大，略過公園，在富山站用餐購物即可。</p></li>
+                                    <li><span class="d3-toyama-time">08:00–09:30</span><strong>① NEON HOTEL → ② 金澤站 → ③ 富山站 → ④ 玻璃美術館</strong><p>步行到金澤站，約 0.7–0.9 公里（估計）、12–20 分鐘；雪天可搭車。搭北陸新幹線約 22–23 分鐘到富山。轉乘往南富山的市內電車約 12 分鐘，於「西町」下車後步行約 1 分鐘。</p></li>
+                                    
+                                    <li><span class="d3-toyama-time">11:30–13:00</span><strong>午餐 → ⑤ 富山市科學博物館</strong><p>從「西町」搭往南富山的市內電車至「西中野」，向西步行約 7 分鐘（約 590 公尺）。厚雪可改搭計程車。科學館官方另列「西中野口」巴士站在館正對面；富山站出發搭 5 號月台路線約 8 分鐘，車站往返時可選，省去 590 公尺步行。</p></li>
+                                    
+                                    <li><span class="d3-toyama-time">15:30–17:00</span><strong>⑤ → ③ 富山站 → ⑥ 環水公園</strong><p>步行約 590 公尺、7 分鐘回西中野，搭市內電車往富山站；若路滑可從館前「西中野口」搭往富山站的公車。由富山站北口步行約 9 分鐘（約 0.9 公里，估計）到環水公園。</p></li>
+                                    
                                     <li><span class="d3-toyama-time">18:00 之後</span><strong>⑥ → ③ 富山站 → ② 金澤站 → ① 旅館</strong><p>步行約 9 分鐘回富山站，用餐或搭新幹線（約 22–23 分鐘）回金澤，再步行回旅館；班次出發前再確認。</p></li>
                                 </ol>
                                 <div class="rounded-lg border border-blue-100 bg-blue-50/50 p-3 text-sm space-y-1">
@@ -479,7 +491,9 @@
                                 </div>
                             </details>
                             </section>
-                            <h4 class="font-serif font-bold text-lg text-kanazawa-dark">景點比較｜1/22（五）</h4>
+                            <section class="trip-spots"><h4 class="trip-heading"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>景點介紹與注意事項｜1/22（五）</h4><ol class="d3-toyama-timeline"><li><span class="d3-toyama-time">09:30–11:30</span><strong>④ 富山市玻璃美術館</strong><p>參觀常設展和 6 樓玻璃藝術花園；之後在西町附近午餐。</p></li>
+<li><span class="d3-toyama-time">13:00–15:30</span><strong>⑤ 科學博物館</strong><p>先看展示，再於 <b>13:30</b> 欣賞《名探偵コナン》星象劇場（約 45 分鐘）；結束後繼續參觀。</p></li>
+<li><span class="d3-toyama-time">17:00–18:00</span><strong>⑥ 富岩運河環水公園</strong><p>17:00 開始點燈，欣賞天門橋及運河燈飾。若風雪太大，略過公園，在富山站用餐購物即可。</p></li></ol>
                             <p class="text-xs text-gray-500">依預定順序；表內時間為日本時間，手機可左右滑動。</p>
                             <div class="d3-toyama-table" tabindex="0" role="region" aria-label="富山景點開館、休館日期及票價比較">
                               <table>
@@ -520,15 +534,16 @@
                             <p class="text-[11px] text-gray-500 leading-relaxed border-t border-blue-100 pt-2">
                                 官方來源（2026-12-24 查核）：<a class="underline text-kanazawa-blue" href="https://toyama-glass-art-museum.jp/visitor/" target="_blank" rel="noopener">玻璃美術館｜利用案內</a>、<a class="underline text-kanazawa-blue" href="https://www.tsm.toyama.toyama.jp/for_visitors/" target="_blank" rel="noopener">科學博物館｜來館案內</a>、<a class="underline text-kanazawa-blue" href="https://www.tsm.toyama.toyama.jp/?tid=104362" target="_blank" rel="noopener">科學博物館｜2027 年 1 月星象劇場場次表（1/22 13:30 柯南）</a>、<a class="underline text-kanazawa-blue" href="https://www.kansui-park.jp/access/" target="_blank" rel="noopener">環水公園｜交通</a>與<a class="underline text-kanazawa-blue" href="https://www.pref.toyama.jp/810211/houdou/202610ilumination.html" target="_blank" rel="noopener">富山縣廳｜スイートイルミネーション 17:00–22:00</a>、<a class="underline text-kanazawa-blue" href="https://www.chitetsu.co.jp/?p=84934" target="_blank" rel="noopener">富山地方鐵道｜市內電車 1 日フリーきっぷ ¥650／¥330</a>。新幹線自由席 ¥2,860 為金澤—富山通常期票價（eチケット同價；指定席平日另有期別差額），出發前請再以 JR 售票頁確認班次與自由席有無。
                             </p>
+</section>
                                 </div>
                             </details>
                             <details id="d3-plan-iox" class="d3-plan d3-plan-iox">
                                 <summary class="d3-plan-summary"><span class="d3-plan-number">02</span><span class="d3-plan-label"><strong>IOX-AROSA 滑雪／玩雪</strong><small>雪場全天體驗 · 巴士＋計程車 · 07:55 出發，16:45 回金澤</small></span></summary>
                                 <div class="d3-plan-body space-y-4">
                                     <p class="text-sm text-gray-600">優先確認雪場、兒童區與山腳初學道的營業狀態，並先約回程計程車。</p>
-                        <section id="d3-transport" class="border border-blue-200 rounded-xl p-4 sm:p-5 space-y-3" aria-labelledby="d3-transport-title">
-                            <h4 id="d3-transport-title" class="font-serif text-base font-bold text-kanazawa-blue">雪場來回交通｜巴士＋預約計程車</h4>
-                            <p class="text-sm text-gray-700"><strong>去程：</strong>07:55 從 NEON HOTEL 出發，步行到金澤站西口（金澤港口）<strong>2 號月台</strong>。搭加越能巴士 <strong>08:20 → 09:11</strong> 到福光站前；建議約 <strong>09:20</strong> 的計程車，約 <strong>09:35</strong> 到 IOX-AROSA。</p>
+                        <section id="d3-transport" class="trip-transport" aria-labelledby="d3-transport-title">
+                            <h4 id="d3-transport-title" class="font-serif text-base font-bold text-kanazawa-blue">交通移動｜巴士＋預約計程車</h4>
+                            <p class="text-sm text-gray-700"><strong>去程：</strong>07:55 從 NEON HOTEL 出發，步行約 0.94 公里（15–20 分鐘；雪天提早、必要時叫車）到金澤站西口（金澤港口）<strong>2 號月台</strong>。搭加越能巴士 <strong>08:20 → 09:11</strong> 到福光站前；建議約 <strong>09:20</strong> 的計程車，約 <strong>09:35</strong> 到 IOX-AROSA。</p>
                             <p class="text-sm text-gray-700"><strong>回程：</strong>14:45 開始收裝備，建議約 <strong>15:00</strong> 從雪場搭計程車，約 15:15 到福光站。搭 <strong>15:50 → 16:45</strong> 的巴士回金澤西口，再步行回飯店。<strong>16:50 → 17:45</strong> 的末班車留作備用。</p>
                             <p class="text-sm text-gray-700">以上為日本時間。巴士不用訂位；回程計程車建議先約，不要在雪場臨時等車。</p>
                             <p class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
@@ -575,9 +590,38 @@
                                     <p class="text-xs text-gray-600">粗體是建議班次。以上為日本時間。<a class="underline" href="https://www.kaetsunou.co.jp/regular/nanto-kanazawa/">加越能巴士官方時刻表</a></p>
                                 </div>
                             </details>
-                        </section>
+                        <details><summary class="cursor-pointer text-sm font-bold text-kanazawa-blue">交通時間與打卡</summary><!-- Timeline Entry 1 -->
+                        <div class="relative pl-8 border-l-2 border-kanazawa-gold/50 space-y-2">
+                            <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-kanazawa-blue border-2 border-white"></div>
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-xs font-bold bg-gray-100 text-gray-700 px-2 py-0.5 rounded">07:55 - 09:35</span>
+                                <label class="inline-flex items-center gap-1.5 text-xs text-gray-500 cursor-pointer">
+                                    <input type="checkbox" onchange="toggleSpot('d3-1')" id="d3-1" class="spot-checkbox rounded text-kanazawa-red focus:ring-kanazawa-red"> 打卡完成
+                                </label>
+                            </div>
+                            <h4 class="font-serif font-bold text-lg text-kanazawa-dark">金澤西口搭巴士 ➔ 福光站轉計程車 ➔ 雪場</h4>
+                            <p class="text-sm text-gray-600">
+                                搭 08:20 的巴士，09:11 到福光站前，再轉計程車，預計 09:35 左右到雪場。需要滑雪時，再到滑雪中心辦理裝備租借。
+                            </p>
+                        </div>
 
-                        <details id="d3-iox-kids" class="border border-blue-200 rounded-xl bg-blue-50/50">
+                        <!-- Timeline Entry 3 -->
+                        <div class="relative pl-8 border-l-2 border-kanazawa-gold/50 space-y-2">
+                            <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-kanazawa-blue border-2 border-white"></div>
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-xs font-bold bg-gray-100 text-gray-700 px-2 py-0.5 rounded">14:45 - 18:30</span>
+                                <label class="inline-flex items-center gap-1.5 text-xs text-gray-500 cursor-pointer">
+                                    <input type="checkbox" onchange="toggleSpot('d3-3')" id="d3-3" class="spot-checkbox rounded text-kanazawa-red focus:ring-kanazawa-red"> 打卡完成
+                                </label>
+                            </div>
+                            <h4 class="font-serif font-bold text-lg text-kanazawa-dark">歸還裝備 ➔ 返回金澤 ➔ 享用溫暖的冬季鍋物</h4>
+                            <p class="text-sm text-gray-600">
+                                14:45 開始還裝備，約 15:00 搭計程車離開雪場。搭 15:50 的巴士，16:45 回到金澤站；16:50 末班車留作備用。
+                            </p>
+                        </div>
+</details></section>
+
+                        <section class="trip-spots"><h4 class="trip-heading"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>景點介紹與注意事項</h4><details id="d3-iox-kids" class="border border-blue-200 rounded-xl bg-blue-50/50">
                             <summary class="cursor-pointer px-4 py-3 font-serif text-base font-bold text-kanazawa-blue">IOX-AROSA 兒童玩雪區｜中文位置圖</summary>
                             <div class="px-4 pb-4 space-y-3">
                             <p class="text-sm text-gray-700">戶外可以玩雪橇，室內有遊戲區。出發前請確認兒童區與山腳初學道是否開放。</p>
@@ -593,23 +637,7 @@
                             </figure>
                             </div>
                         </details>
-                                    <h4 class="font-serif font-bold text-lg text-kanazawa-dark">當日時間軸</h4>
-                        <!-- Timeline Entry 1 -->
-                        <div class="relative pl-8 border-l-2 border-kanazawa-gold/50 space-y-2">
-                            <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-kanazawa-blue border-2 border-white"></div>
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <span class="text-xs font-bold bg-gray-100 text-gray-700 px-2 py-0.5 rounded">07:55 - 09:35</span>
-                                <label class="inline-flex items-center gap-1.5 text-xs text-gray-500 cursor-pointer">
-                                    <input type="checkbox" onchange="toggleSpot('d3-1')" id="d3-1" class="spot-checkbox rounded text-kanazawa-red focus:ring-kanazawa-red"> 打卡完成
-                                </label>
-                            </div>
-                            <h4 class="font-serif font-bold text-lg text-kanazawa-dark">金澤西口搭巴士 ➔ 福光站轉計程車 ➔ 雪場</h4>
-                            <p class="text-sm text-gray-600">
-                                搭 08:20 的巴士，09:11 到福光站前，再轉計程車，預計 09:35 左右到雪場。需要滑雪時，再到滑雪中心辦理裝備租借。
-                            </p>
-                        </div>
-
-                        <!-- Timeline Entry 2 -->
+                                    <!-- Timeline Entry 2 -->
                         <div class="relative pl-8 border-l-2 border-kanazawa-gold/50 space-y-2">
                             <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-kanazawa-blue border-2 border-white"></div>
                             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -624,35 +652,13 @@
                             </p>
                         </div>
 
-                        <!-- Timeline Entry 3 -->
-                        <div class="relative pl-8 border-l-2 border-kanazawa-gold/50 space-y-2">
-                            <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-kanazawa-blue border-2 border-white"></div>
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <span class="text-xs font-bold bg-gray-100 text-gray-700 px-2 py-0.5 rounded">14:45 - 18:30</span>
-                                <label class="inline-flex items-center gap-1.5 text-xs text-gray-500 cursor-pointer">
-                                    <input type="checkbox" onchange="toggleSpot('d3-3')" id="d3-3" class="spot-checkbox rounded text-kanazawa-red focus:ring-kanazawa-red"> 打卡完成
-                                </label>
-                            </div>
-                            <h4 class="font-serif font-bold text-lg text-kanazawa-dark">歸還裝備 ➔ 返回金澤 ➔ 享用溫暖的冬季鍋物</h4>
-                            <p class="text-sm text-gray-600">
-                                14:45 開始還裝備，約 15:00 搭計程車離開雪場。搭 15:50 的巴士，16:45 回到金澤站；16:50 末班車留作備用。運動全天後，晚餐安排享用兼具美味與補給的相撲火鍋或加賀旬味蟹肉料理。
-                            </p>
-                        </div>
-                                </div>
+                        <p class="text-sm text-gray-600">晚餐：返回金澤後享用相撲火鍋或加賀旬味蟹肉料理。</p></section>                                </div>
                             </details>
                         <details id="d3-iozen-backup" class="d3-plan d3-plan-iozen">
                             <summary class="d3-plan-summary"><span class="d3-plan-number">03</span><span class="d3-plan-label"><strong>醫王山滑雪場</strong><small>親子玩雪 · 計程車直達約 30 分鐘 · 須確認回程派車</small></span></summary>
                             <div class="px-4 pb-4 space-y-4 text-sm text-gray-700 leading-relaxed">
-                                <div class="space-y-2">
-                                    <h4 class="font-bold text-kanazawa-dark">雪場介紹</h4>
-                                    <p>金澤市營醫王山滑雪場（金沢市営医王山スキー場）是市郊的小型雪場，有緩坡的家庭初級雪道和雪橇區。部分雪橇區及中高級雪道目前關閉；<strong>1/22（五）先確認營業、雪橇區是否開放，以及回程能否派車</strong>，再決定是否前往。</p>
-                                    <p class="flex flex-wrap gap-x-4 gap-y-2">
-                                        <a class="underline font-semibold text-kanazawa-blue" href="https://www.kanazawa-sports.jp/use/search/546/">雪場官網：營業與雪道資訊</a>
-                                        <a class="underline font-semibold text-kanazawa-blue" href="https://www.kanazawa-kankoukyoukai.or.jp/spot/detail_10007.html">金澤觀光協會介紹</a>
-                                    </p>
-                                </div>
-                                <div class="space-y-2">
-                                    <h4 class="font-bold text-kanazawa-dark">來回交通</h4>
+                                <section class="trip-transport"><div class="space-y-2">
+                                    <h4 class="trip-heading"><i class="fa-solid fa-route" aria-hidden="true"></i>交通移動</h4>
                                     <p><strong>去程：</strong>從 NEON HOTEL 搭計程車直達。以金澤站出發估約 30 分鐘，雪天預留時間。可在市區用 <a class="underline text-kanazawa-blue" href="https://www.uber.com/jp/ja/newsroom/kanazawa_taxi_launch/">Uber Taxi</a> 叫車。雪場官網列的金澤站直達公車只在週末運行，1/22 不把它算進去。</p>
                                     <p><strong>回程：</strong>上車點用「キゴ山ビジターハウス」（遊客中心）前。可先問 <a class="underline text-kanazawa-blue" href="https://ishikawakotsu.jp/others/ivr.html">石川交通金澤配車中心</a> <a class="underline font-semibold text-kanazawa-blue" href="tel:+81762314131">076-231-4131</a> 能否當天上山接、要提前多久。確認可以再保留彈性；若不行，先約可調整的時間。Uber 可試，但不當成唯一回程方案。</p>
                                     <p><strong>不方便講日文：</strong><a class="underline text-kanazawa-blue" href="https://daiichikoutsu.jp/taxi/interpreter/chinese/">第一交通中文口譯叫車</a>（與石川交通是不同公司）<a class="underline font-semibold text-kanazawa-blue" href="tel:+81926878008">+81-92-687-8008</a>，可用中文請口譯員轉接派車中心。醫王山是否能上山接仍要先問；若手機只有上網、不能打電話，請櫃檯代問。</p>
@@ -668,7 +674,15 @@
                                         <p>不好意思，我們想在 1 月 22 日（週五）下午，從金澤市營醫王山滑雪場的キゴ山遊客中心前搭計程車回 NEON HOTEL。回程時間還沒決定，可以幫我們問石川交通，當天能否打電話派車、需要提前多久嗎？如果當天派車不方便，也請幫忙問先預約後能否調整時間。目前只想先確認，不用訂車。</p>
                                     </div>
                                 </div>
-                            </div>
+</section><section class="trip-spots"><h4 class="trip-heading"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>景點介紹與注意事項</h4><div class="space-y-2">
+                                    
+                                    <p>金澤市營醫王山滑雪場（金沢市営医王山スキー場）是市郊的小型雪場，有緩坡的家庭初級雪道和雪橇區。部分雪橇區及中高級雪道目前關閉；<strong>1/22（五）先確認營業、雪橇區是否開放，以及回程能否派車</strong>，再決定是否前往。</p>
+                                    <p class="flex flex-wrap gap-x-4 gap-y-2">
+                                        <a class="underline font-semibold text-kanazawa-blue" href="https://www.kanazawa-sports.jp/use/search/546/">雪場官網：營業與雪道資訊</a>
+                                        <a class="underline font-semibold text-kanazawa-blue" href="https://www.kanazawa-kankoukyoukai.or.jp/spot/detail_10007.html">金澤觀光協會介紹</a>
+                                    </p>
+                                </div>
+                                </section>                            </div>
                         </details>
                         </div>
 
@@ -695,7 +709,7 @@
                         </details>
                     </div>
 
-                    <div class="p-4 sm:p-6 space-y-6">
+                    <div class="p-4 sm:p-6 space-y-6"><section class="trip-transport"><h4 class="trip-heading"><i class="fa-solid fa-route" aria-hidden="true"></i>交通移動</h4><p class="text-xs text-gray-600">依移動順序；時間為當地時間，步行為估計，雪天與候車須另留餘裕。</p><div><div class="trip-leg"><time>08:30 左右</time><div><strong>NEON HOTEL → 兼六園桂坂口</strong><p>建議計程車，現有地圖道路約 3.28 公里；金澤站東口亦可搭 RL 周遊巴士至「兼六園下・金澤城」，下車步行約 3–5 分鐘（約 300 公尺，估計）。<a class="underline text-kanazawa-blue" href="https://www.hokutetsu.co.jp/tourism-bus/castle-town" target="_blank" rel="noopener">周遊巴士官網</a></p></div></div><div class="trip-leg"><time>11:00</time><div><strong>兼六園 → 金澤城 → 玉泉院丸庭園</strong><p>步行，地圖第一段約 0.9 公里（含園內移動示意）；兩園相鄰，內部仍需步行，預留雪天休息。</p></div></div><div class="trip-leg"><time>12:30–13:00</time><div><strong>玉泉院丸庭園／午餐區 → 21 世紀美術館</strong><p>地圖兩段各約 0.71、0.39 公里，合計約 1.1 公里，依實際餐廳調整。</p></div></div><div class="trip-leg"><time>14:20–14:45</time><div><strong>21 世紀美術館 → 今井金箔總店</strong><p>步行道路約 1.07 公里、一般約 15 分鐘；下雪、孩子累或時間緊，搭計程車。目標 14:40–14:45 到店。</p></div></div><div class="trip-leg"><time>16:30 後</time><div><strong>今井金箔 → 金澤站百番街／FORUS</strong><p>優先計程車，道路約 3.35 公里、一般車程約 6 分鐘（不含叫車、塞車、雪況）；下車後走約 200 公尺。公車備選：思案橋站 → 18 花里線往金澤站，當天班次及車程再核對。</p></div></div><div class="trip-leg"><time>晚餐後</time><div><strong>百番街 → 輝成壽司 → NEON HOTEL</strong><p>百番街至壽司約 306 公尺、4–6 分鐘；車站東口回旅館步行約 0.5–0.8 公里（估計）、8–15 分鐘，購物後可叫車。</p></div></div></div></section><section class="trip-spots"><h4 class="trip-heading"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>景點介紹與注意事項</h4>
                         <!-- Timeline Entry 1 -->
                         <div class="relative pl-8 border-l-2 border-kanazawa-gold/50 space-y-2">
                             <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-kanazawa-gold border-2 border-white"></div>
@@ -743,7 +757,7 @@
                                 <span class="text-xs bg-purple-100 text-purple-800 font-sans px-2 py-0.5 rounded">現代藝術地標</span>
                             </h4>
                             <p class="text-sm text-gray-600">
-                                圓形透明玻璃建築極具美感，體驗代表作《泳池 (The Swimming Pool)》與戶外免費藝術裝置，拍照極為吸睛。14:20 前離館，預留前往今井金箔總店的移動時間。
+                                圓形透明玻璃建築極具美感，體驗代表作《泳池 (The Swimming Pool)》與戶外免費藝術裝置，拍照極為吸睛。14:20 前離館，15:00 金箔體驗不可延誤。
                             </p>
                         </div>
 
@@ -758,7 +772,7 @@
                             </div>
                             <h4 class="font-serif font-bold text-lg text-kanazawa-dark">今井金箔總店｜金箔 DIY 體驗</h4>
                             <p class="text-sm text-gray-600">
-                                <strong>2027/01/23（六）15:00</strong> 安排行程，實際改期是否成功以新預約確認為準。地址：金澤市幸町 7-3。14:20 自美術館離開，步行約 1.07 公里（一般約 15 分鐘），目標 14:40–14:45 抵達，雪天視需要搭計程車。體驗長度與報到要求依預約確認為準。<a href="https://www.kinpaku.co.jp/reservation" target="_blank" rel="noopener noreferrer" class="text-kanazawa-red underline">官方體驗資訊</a>・<a href="https://www.google.com/maps/search/?api=1&amp;query=今井金箔+本店+金沢" target="_blank" rel="noopener noreferrer" class="text-kanazawa-red underline">總店地圖搜尋</a>
+                                <strong>2027/01/23（六）15:00</strong> 安排行程，實際改期是否成功以新預約確認為準。地址：金澤市幸町 7-3。14:40–14:45 目標報到。體驗長度與報到要求依預約確認為準。<a href="https://www.kinpaku.co.jp/reservation" target="_blank" rel="noopener noreferrer" class="text-kanazawa-red underline">官方體驗資訊</a>・<a href="https://www.google.com/maps/search/?api=1&amp;query=今井金箔+本店+金沢" target="_blank" rel="noopener noreferrer" class="text-kanazawa-red underline">總店地圖搜尋</a>
                             </p>
                         </div>
 
@@ -773,12 +787,12 @@
                             </div>
                             <h4 class="font-serif font-bold text-lg text-kanazawa-dark">金澤站百番街 (Anto/Rinto) / FORUS 採買購物</h4>
                             <p class="text-sm text-gray-600">
-                                • <strong>交通：</strong>從今井金箔總店搭計程車到金澤站周邊，沿道路約 3.35 公里（平時約 6 分鐘，不含叫車、塞車及雪況）；下車後步行約 200 公尺（3 分鐘）至百番街。<br>
+                                
                                 • <strong>伴手禮採買：</strong>在「金澤百番街 Anto」一次買齊烏雞庵金箔蛋糕、諸江屋落雁、羽二重餅與九谷燒瓷器。<br>
                                 • <strong>流行服飾百貨：</strong>逛車站旁的 Kanazawa FORUS 百貨，採買日系服飾。<br>
                                 • <strong>晚餐豪吃壽司：</strong>在車站「輝成壽司」或「壽司玉」享用著名的冬味喉黑魚握壽司！
                             </p>
-                        </div>
+                        </div></section>
                     </div>
                 </div>
 
@@ -792,8 +806,7 @@
                         <span class="text-xs bg-black/30 px-3 py-1 rounded-full text-kanazawa-goldlight"><i class="fa-solid fa-plane-departure"></i> BR157 11:45 起飛</span>
                     </div>
 
-                    <div class="p-4 sm:p-6 space-y-6">
-                        <div class="relative pl-8 border-l-2 border-kanazawa-gold/50 space-y-2">
+                    <div class="p-4 sm:p-6 space-y-6"><section class="trip-transport"><h4 class="trip-heading"><i class="fa-solid fa-route" aria-hidden="true"></i>交通移動</h4><p class="text-xs text-gray-600">依移動順序；時間為當地時間，步行為估計，雪天與候車須另留餘裕。</p><div><div class="trip-leg"><time>08:30 前</time><div><strong>NEON HOTEL → 金澤站西口 3 號月台</strong><p>約 0.94 公里；平路抓 15–20 分鐘，雪天、行李或小孩走不動時改計程車。 本日有行李，優先計程車，提前出門。</p></div></div><div class="trip-leg"><time>09:10–09:55</time><div><strong>金澤站 → 小松機場</strong><p>正常天候的預計巴士班次，1/24 實際時刻仍須確認。風雪時搭更早班或提早安排車；保留搭 IR 鐵路到小松站、再轉機場接駁或計程車的選項。</p></div></div><div class="trip-leg"><time>11:45 JST</time><div><strong>小松 → 桃園</strong><p>BR157，台灣時間 14:25 抵達。</p></div></div></div><details><summary class="cursor-pointer text-sm font-bold text-kanazawa-blue">退房與巴士原始時間、打卡</summary>                        <div class="relative pl-8 border-l-2 border-kanazawa-gold/50 space-y-2">
                             <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-kanazawa-gold border-2 border-white"></div>
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <span class="text-xs font-bold bg-gray-100 text-gray-700 px-2 py-0.5 rounded">08:30 前</span>
@@ -819,7 +832,7 @@
                             </p>
                         </div>
 
-                        <div class="relative pl-8 border-l-2 border-kanazawa-gold/50 space-y-2">
+</details></section><section class="trip-spots"><h4 class="trip-heading"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>機場手續與注意事項</h4>                        <div class="relative pl-8 border-l-2 border-kanazawa-gold/50 space-y-2">
                             <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-kanazawa-slate border-2 border-white"></div>
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <span class="text-xs font-bold bg-gray-100 text-gray-700 px-2 py-0.5 rounded">11:45 - 14:25</span>
@@ -829,7 +842,7 @@
                             <p class="text-sm text-gray-600">
                                 於長榮櫃檯辦理 Luggage Check-in。小松機場內有免稅店可採買最後銘菓伴手禮。11:45 起飛，台灣時間 14:25 順利返抵桃園機場 T2！
                             </p>
-                        </div>
+                        </div></section>
                     </div>
                 </div>
 
