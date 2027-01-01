@@ -35,6 +35,8 @@
         .trip-leg time { font-variant-numeric:tabular-nums; font-weight:700; color:#1b4965; }
         .trip-leg > div > strong { display:block; color:#1b4965; margin-bottom:3px; }
         .trip-leg p { color:#435367; }
+        .transport-guide-link { display:inline-block; font-size:12px; font-weight:650; color:#1b4965; border:1px solid #b8d1e2; padding:3px 9px; margin:4px 5px 0 0; border-radius:7px; text-decoration:none; background:#fff; }
+        .transport-guide-link:hover,.transport-guide-link:focus-visible { background:#dceaf5;text-decoration:underline; }
         @media(max-width:480px){.trip-transport,.trip-spots{padding:11px}.trip-leg{grid-template-columns:1fr;gap:3px}}
         /* Day 3: three collapsed, comparable itinerary options */
         .d3-plan-list { display: grid; gap: 12px; }
@@ -295,13 +297,13 @@
                                         <a class="underline text-kanazawa-blue" href="https://www.hokutetsu.co.jp/airport-bus/">機場接駁時刻</a>／<a class="underline text-kanazawa-blue" href="https://www.ishikawa-railway.jp/station/komatsu/">小松站火車時刻</a>
                                     </section>
                                 </div>
-                                <p>預計 12:00–12:30 到金澤，並非保證時間。地圖的機場路段示意 A。</p>
+                                <p>預計 12:00–12:30 到金澤，並非保證時間。地圖的機場路段示意 A。<a class="transport-guide-link" href="./transport_airport.html#arrive" target="_blank" rel="noopener">機場轉乘詳細指南 ↗</a></p>
                             </div>
                         </details></div></div>
 <div class="trip-leg"><time>12:00–13:30</time><div><strong>金澤站 → Hotel Kanazawa</strong><p>從西口穿過車站到東口飯店，約 470 公尺、6–10 分鐘；寄放行李，告知入住 NEON HOTEL。</p></div></div>
-<div class="trip-leg"><time>14:00 左右</time><div><strong>金澤站 → 東茶屋街（彈性）</strong><p>東口 7 號月台搭右環 RL 至「橋場町」，約 10–12 分鐘，下車步行約 3–5 分鐘（300–400 公尺，估計）。回程搭往金澤站方向的巴士或計程車。<a class="underline text-kanazawa-blue" href="https://www.hokutetsu.co.jp/tourism-bus/castle-town" target="_blank" rel="noopener">周遊巴士官網</a></p></div></div>
-<div class="trip-leg"><time>15:00–21:00</time><div><strong>Hotel Kanazawa 報到 → NEON HOTEL</strong><p>辦理入住、取行李。兩旅館間約 470 公尺、6–10 分鐘；遇雪拉行李可叫車。</p></div></div>
-<div class="trip-leg"><time>晚餐後</time><div><strong>金澤站／香林坊 → NEON HOTEL</strong><p>金澤站東口走回約 0.5–0.8 公里、8–15 分鐘（估計）；香林坊較遠，優先公車或計程車。</p></div></div>
+<div class="trip-leg"><time>14:00 左右</time><div><strong>金澤站 → 東茶屋街（彈性）</strong><p>東口 7 號月台搭右環 RL 至「橋場町」，約 10–12 分鐘，下車步行約 3–5 分鐘（300–400 公尺，估計）。回程搭往金澤站方向的巴士或計程車。<a class="transport-guide-link" href="./transport_bus.html#loop" target="_blank" rel="noopener">周遊巴士搭法 ↗</a><a class="transport-guide-link" href="./transport_taxi.html#city" target="_blank" rel="noopener">計程車搭法 ↗</a><a class="underline text-kanazawa-blue" href="https://visitkanazawa.jp/tw/getting-around-kanazawa" target="_blank" rel="noopener">周遊巴士（官方中文）</a></p></div></div>
+<div class="trip-leg"><time>15:00–21:00</time><div><strong>Hotel Kanazawa 報到 → NEON HOTEL</strong><p>辦理入住、取行李。兩旅館間約 470 公尺、6–10 分鐘；遇雪拉行李可叫車。<a class="transport-guide-link" href="./transport_taxi.html#apps" target="_blank" rel="noopener">叫車方式 ↗</a></p></div></div>
+<div class="trip-leg"><time>晚餐後</time><div><strong>金澤站／香林坊 → NEON HOTEL</strong><p>金澤站東口走回約 0.5–0.8 公里、8–15 分鐘（估計）；香林坊較遠，晚餐後搭一般路線公車（非周遊巴士）或計程車。<a class="transport-guide-link" href="./transport_bus.html#korinbo" target="_blank" rel="noopener">公車怎麼搭 ↗</a><a class="transport-guide-link" href="./transport_taxi.html#city" target="_blank" rel="noopener">計程車怎麼叫 ↗</a></p></div></div>
 </div>                        <details id="d1-osm-map" class="border border-blue-100 rounded-lg bg-blue-50/50">
                             <summary class="cursor-pointer px-3 py-2 font-semibold text-sm text-kanazawa-blue">OpenStreetMap｜小松入境與金澤市區（依行程編號）</summary>
                             <div class="px-3 pb-3 space-y-2">
@@ -372,13 +374,13 @@
                     </div>
 
 <div class="p-4 sm:p-6 space-y-6"><section class="trip-transport"><h4 class="trip-heading"><i class="fa-solid fa-route" aria-hidden="true"></i>交通移動</h4><p class="text-xs text-gray-600">依移動順序；時間為當地時間，步行為估計，雪天與候車須另留餘裕。</p>
-<div><div class="trip-leg"><time>07:30</time><div><strong>NEON HOTEL → 金澤站西口 4 號月台</strong><p>約 0.94 公里、15–20 分鐘；遇雪或孩子累可叫車。07:55 前到月台。</p></div></div>
+<div><div class="trip-leg"><time>07:30</time><div><strong>NEON HOTEL → 金澤站西口 4 號月台</strong><p>約 0.94 公里、15–20 分鐘；遇雪或孩子累可叫車。07:55 前到月台。<a class="transport-guide-link" href="./transport_taxi.html#apps" target="_blank" rel="noopener">叫車方式 ↗</a></p></div></div>
 <div class="trip-leg"><time>08:10–09:25</time><div><strong>金澤站西口 → 白川鄉巴士總站（荻町）</strong><p>已預約直達高速巴士（1 小時 15 分），出示電子票。</p><label class="inline-flex items-center gap-1.5 text-xs text-gray-500 cursor-pointer mt-1"><input type="checkbox" onchange="toggleSpot('d2-1')" id="d2-1" class="spot-checkbox rounded text-kanazawa-red focus:ring-kanazawa-red"> 打卡完成</label></div></div>
 <div class="trip-leg"><time>09:25 後</time><div><strong>巴士總站 → 和田家／合掌村</strong><p>約 320 公尺、4–7 分鐘；村內景點步行即可。</p></div></div>
-<div class="trip-leg"><time>上午優先</time><div><strong>合掌村 ↔ 荻町城跡展望台</strong><p>接駁巴士單程 ¥300 現金；通常約 20 分鐘一班，中午有空檔。雪地上坡不勉強走；停駛就略過。<a class='underline text-kanazawa-blue' href="https://www.vill.shirakawa.lg.jp/1952.htm" target="_blank" rel="noopener">展望台接駁時刻表</a></p></div></div>
+<div class="trip-leg"><time>上午優先</time><div><strong>合掌村 ↔ 荻町城跡展望台</strong><p>接駁巴士單程 ¥300 現金；通常約 20 分鐘一班，中午有空檔。雪地上坡不勉強走；停駛就略過。<a class='underline text-kanazawa-blue' href="./transport_shirakawago.html#shuttle" target="_blank" rel="noopener" class="transport-guide-link">接駁站位置與詳細時刻表 ↗</a></p></div></div>
 <div class="trip-leg"><time>15:30 前</time><div><strong>回到白川鄉巴士總站</strong><p>預留等車、雪路步行與洗手間時間。</p></div></div>
 <div class="trip-leg"><time>15:55–17:20</time><div><strong>白川鄉 → 金澤站西口 4 號月台</strong><p>已預約（1 小時 25 分）。</p><label class="inline-flex items-center gap-1.5 text-xs text-gray-500 cursor-pointer mt-1"><input type="checkbox" onchange="toggleSpot('d2-3')" id="d2-3" class="spot-checkbox rounded text-kanazawa-red focus:ring-kanazawa-red"> 打卡完成</label></div></div>
-<div class="trip-leg"><time>晚餐後</time><div><strong>金澤站 → NEON HOTEL</strong><p>約 0.94 公里回旅館；下雪或疲累可叫車。</p></div></div></div>
+<div class="trip-leg"><time>晚餐後</time><div><strong>金澤站 → NEON HOTEL</strong><p>約 0.94 公里回旅館；下雪或疲累可叫車。<a class="transport-guide-link" href="./transport_taxi.html#city" target="_blank" rel="noopener">叫車方式 ↗</a></p></div></div></div>
 <p class="text-sm">備用查票：<a class="underline" href="https://www.japanbusonline.com/zh-tw/Detail/11900040002/1/4162027/4212032/">查去程</a>／<a class="underline" href="https://www.japanbusonline.com/zh-tw/Detail/11900040002/0/4212032/4162027/">查回程</a>／<a class="underline" href="https://www.japanbusonline.com/zh-tw/CourseSearch/11900040002?AreaCd=417">Japan Bus Online 完整時刻表與訂票入口</a>。大雪可能延誤或停駛，當天先查公告；若停駛改近江町市場＋兼六園／金澤城＋茶屋街市區行程，避免預付不可退活動。</p>                        <details id="d2-osm-map" class="border border-blue-100 rounded-lg bg-blue-50/50">
                             <summary class="cursor-pointer px-3 py-2 font-semibold text-sm text-kanazawa-blue">OpenStreetMap｜金澤往返白川鄉（依行程編號）</summary>
                             <div class="px-3 pb-3 space-y-2">
@@ -426,18 +428,18 @@
                                 <h4 class="trip-heading"><i class="fa-solid fa-route" aria-hidden="true"></i>交通移動｜1/22（五）</h4>
                                 <p class="text-xs text-gray-500">以下為建議安排（日本時間），非已訂車票或實際班次；預留冬季步行及等車時間。</p>
                                 <ol class="d3-toyama-timeline">
-                                    <li><span class="d3-toyama-time">08:00–09:30</span><strong>① NEON HOTEL → ② 金澤站 → ③ 富山站 → ④ 玻璃美術館</strong><p>步行到金澤站，約 0.7–0.9 公里（估計）、12–20 分鐘；雪天可搭車。搭北陸新幹線約 22–23 分鐘到富山。轉乘往南富山的市內電車約 12 分鐘，於「西町」下車後步行約 1 分鐘。</p></li>
+                                    <li><span class="d3-toyama-time">08:00–09:30</span><strong>① NEON HOTEL → ② 金澤站 → ③ 富山站 → ④ 玻璃美術館</strong><p>步行到金澤站，約 0.7–0.9 公里（估計）、12–20 分鐘；雪天可搭車。搭北陸新幹線約 22–23 分鐘到富山。轉乘往南富山的市內電車約 12 分鐘，於「西町」下車後步行約 1 分鐘。<a class="transport-guide-link" href="./transport_toyama.html#train" target="_blank" rel="noopener">新幹線購票及班次 ↗</a><a class="transport-guide-link" href="./transport_toyama.html#tram" target="_blank" rel="noopener">富山市區電車搭法 ↗</a></p></li>
                                     
-                                    <li><span class="d3-toyama-time">11:30–13:00</span><strong>午餐 → ⑤ 富山市科學博物館</strong><p>從「西町」搭往南富山的市內電車至「西中野」，向西步行約 7 分鐘（約 590 公尺）。厚雪可改搭計程車。科學館官方另列「西中野口」巴士站在館正對面；富山站出發搭 5 號月台路線約 8 分鐘，車站往返時可選，省去 590 公尺步行。</p></li>
+                                    <li><span class="d3-toyama-time">11:30–13:00</span><strong>午餐 → ⑤ 富山市科學博物館</strong><p>從「西町」搭往南富山的市內電車至「西中野」，向西步行約 7 分鐘（約 590 公尺）。厚雪可改搭計程車。科學館正對面另有「西中野口」公車站，車站往返時可選。<a class="transport-guide-link" href="./transport_toyama.html#tram" target="_blank" rel="noopener">電車／公車移動詳解 ↗</a></p></li>
                                     
                                     <li><span class="d3-toyama-time">15:30–17:00</span><strong>⑤ → ③ 富山站 → ⑥ 環水公園</strong><p>步行約 590 公尺、7 分鐘回西中野，搭市內電車往富山站；若路滑可從館前「西中野口」搭往富山站的公車。由富山站北口步行約 9 分鐘（約 0.9 公里，估計）到環水公園。</p></li>
                                     
-                                    <li><span class="d3-toyama-time">18:00 之後</span><strong>⑥ → ③ 富山站 → ② 金澤站 → ① 旅館</strong><p>步行約 9 分鐘回富山站，用餐或搭新幹線（約 22–23 分鐘）回金澤，再步行回旅館；班次出發前再確認。</p></li>
+                                    <li><span class="d3-toyama-time">18:00 之後</span><strong>⑥ → ③ 富山站 → ② 金澤站 → ① 旅館</strong><p>步行約 9 分鐘回富山站，用餐或搭新幹線（約 22–23 分鐘）回金澤，再步行回旅館；班次出發前再確認。<a class="transport-guide-link" href="./transport_toyama.html#train" target="_blank" rel="noopener">回程新幹線查詢 ↗</a></p></li>
                                 </ol>
                                 <div class="rounded-lg border border-blue-100 bg-blue-50/50 p-3 text-sm space-y-1">
                                     <h5 class="font-bold text-kanazawa-dark">交通票券</h5>
-                                    <p><strong>新幹線：</strong>金澤⇄富山，自由席成人單程 ¥2,860、來回 ¥5,720；自由席搭「つるぎ／はくたか」，「かがやき」全車指定席。一般期票價（eチケット同價）；指定席另有期別差額，出發前查 JR 班次與自由席。</p>
-                                    <p><strong>市內電車：</strong>預計搭 3 次，可比較單次票與市內電車一日券（成人 ¥650、小兒 ¥330；路面電車全線及電鐵富山至南富山間）。</p>
+                                    <p><strong>新幹線：</strong>金澤⇄富山，自由席成人單程 ¥2,860、來回 ¥5,720；車種、自由席及購票說明見<a class="transport-guide-link" href="./transport_toyama.html#train" target="_blank" rel="noopener">新幹線指南 ↗</a>。</p>
+                                    <p><strong>市內電車：</strong>預計搭 3 次，可比較單次票與市內電車一日券（成人 ¥650、小兒 ¥330）。<a class="transport-guide-link" href="./transport_toyama.html#tickets" target="_blank" rel="noopener">票券詳細指南 ↗</a></p>
                                 </div>
                             <details id="d3-toyama-osm" class="border border-blue-100 rounded-lg bg-white">
                                 <summary class="cursor-pointer px-3 py-2 font-semibold text-sm text-kanazawa-blue">OpenStreetMap｜飯店 → 富山一日遊</summary>
@@ -500,8 +502,8 @@
 <div>
 <div class="trip-leg"><time>07:55</time><div><strong>NEON HOTEL → 金澤站西口 2 號月台</strong><p>約 0.94 公里、15–20 分鐘；雪天提早或叫車。</p></div></div>
 <div class="trip-leg"><time>08:20–09:11</time><div><strong>金澤站西口 → 福光站前</strong><p>搭加越能巴士。</p></div></div>
-<div class="trip-leg"><time>09:20–09:35</time><div><strong>福光站前 → IOX-AROSA</strong><p>建議預約計程車，抵達雪場後再租裝備。</p><label class="inline-flex items-center gap-1.5 text-xs text-gray-500 cursor-pointer mt-1"><input type="checkbox" onchange="toggleSpot('d3-1')" id="d3-1" class="spot-checkbox rounded text-kanazawa-red focus:ring-kanazawa-red"> 打卡完成</label></div></div>
-<div class="trip-leg"><time>14:45–15:15</time><div><strong>雪場 → 福光站</strong><p>14:45 開始歸還裝備，15:00 搭預約計程車，約 15:15 到福光站。</p></div></div>
+<div class="trip-leg"><time>09:20–09:35</time><div><strong>福光站前 → IOX-AROSA</strong><p>建議預約計程車，抵達雪場後再租裝備。<a class="transport-guide-link" href="./transport_taxi.html#fukumitsu" target="_blank" rel="noopener">福光叫車及日文問法 ↗</a></p><label class="inline-flex items-center gap-1.5 text-xs text-gray-500 cursor-pointer mt-1"><input type="checkbox" onchange="toggleSpot('d3-1')" id="d3-1" class="spot-checkbox rounded text-kanazawa-red focus:ring-kanazawa-red"> 打卡完成</label></div></div>
+<div class="trip-leg"><time>14:45–15:15</time><div><strong>雪場 → 福光站</strong><p>14:45 開始歸還裝備，15:00 搭預約計程車，約 15:15 到福光站。<a class="transport-guide-link" href="./transport_taxi.html#fukumitsu" target="_blank" rel="noopener">回程派車指南 ↗</a></p></div></div>
 <div class="trip-leg"><time>15:50–16:45</time><div><strong>福光站前 → 金澤站西口</strong><p>搭巴士回程；16:50 → 17:45 的末班車留作備用。</p><label class="inline-flex items-center gap-1.5 text-xs text-gray-500 cursor-pointer mt-1"><input type="checkbox" onchange="toggleSpot('d3-3')" id="d3-3" class="spot-checkbox rounded text-kanazawa-red focus:ring-kanazawa-red"> 打卡完成</label></div></div>
 <div class="trip-leg"><time>晚餐後</time><div><strong>金澤站 → NEON HOTEL</strong><p>回旅館步行約 0.94 公里；遇雪可叫車。</p></div></div>
 </div>
@@ -596,15 +598,7 @@
                                     <p><a class="underline font-semibold text-kanazawa-blue" href="https://www.google.com/maps/dir/?api=1&amp;origin=NEON%20HOTEL%20%E9%87%91%E6%B2%A2%E5%B8%82%E7%AC%A0%E5%B8%82%E7%94%BA10-6&amp;destination=%E9%87%91%E6%B2%A2%E5%B8%82%E5%96%B6%E5%8C%BB%E7%8E%8B%E5%B1%B1%E3%82%B9%E3%82%AD%E3%83%BC%E5%A0%B4&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">Google 地圖｜NEON HOTEL → 醫王山滑雪場</a></p>
                                 </div>
                                 <div class="space-y-2">
-                                    <h4 class="font-bold text-kanazawa-dark">請旅館櫃檯代問</h4>
-                                    <p>Day 1 到 Hotel Kanazawa 辦理入住時，可把以下日文直接給櫃檯看。這是詢問，還不是要訂車。</p>
-                                    <div class="rounded-lg border border-amber-100 bg-white p-3 space-y-2">
-                                        <p><strong>日文</strong></p>
-                                        <p lang="ja">すみません。1月22日（金）の午後、金沢市営医王山スキー場のキゴ山ビジターハウス前からNEON HOTELまでタクシーで戻りたいです。帰る時間はまだ決まっていません。当日、電話で迎えをお願いできるか、何分くらい前に連絡すればよいかを、石川交通に確認していただけますか？ 当日の配車が難しい場合は、事前予約後に迎えの時間を変更できるかも教えてください。今は確認だけで、予約はまだしなくて大丈夫です。</p>
-                                        <p><strong>中文</strong></p>
-                                        <p>不好意思，我們想在 1 月 22 日（週五）下午，從金澤市營醫王山滑雪場的キゴ山遊客中心前搭計程車回 NEON HOTEL。回程時間還沒決定，可以幫我們問石川交通，當天能否打電話派車、需要提前多久嗎？如果當天派車不方便，也請幫忙問先預約後能否調整時間。目前只想先確認，不用訂車。</p>
-                                    </div>
-                                </div>
+                                    <h4 class="font-bold text-kanazawa-dark">請旅館櫃檯代問</h4><p>Day 1 辦理入住報到時先確認雪場回程派車。<a class="transport-guide-link" href="./transport_taxi.html#iozan" target="_blank" rel="noopener">日文與中文詢問範例 ↗</a></p></div>
 </section><section class="trip-spots"><h4 class="trip-heading"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>景點介紹與注意事項</h4><div class="space-y-2">
                                     
                                     <p>金澤市營醫王山滑雪場（金沢市営医王山スキー場）是市郊的小型雪場，有緩坡的家庭初級雪道和雪橇區。部分雪橇區及中高級雪道目前關閉；<strong>1/22（五）先確認營業及雪橇區是否開放</strong>，再決定是否前往。</p>
@@ -630,7 +624,7 @@
                         <span class="text-xs bg-black/30 px-3 py-1 rounded-full text-kanazawa-goldlight"><i class="fa-solid fa-bag-shopping"></i> 文化名勝與購物狂歡</span>
                     </div>
 
-                    <div class="p-4 sm:p-6 space-y-6"><section class="trip-transport"><h4 class="trip-heading"><i class="fa-solid fa-route" aria-hidden="true"></i>交通移動</h4><p class="text-xs text-gray-600">依移動順序；時間為當地時間，步行為估計，雪天與候車須另留餘裕。</p><div><div class="trip-leg"><time>08:30 左右</time><div><strong>NEON HOTEL → 兼六園桂坂口</strong><p>建議計程車，現有地圖道路約 3.28 公里；金澤站東口亦可搭 RL 周遊巴士至「兼六園下・金澤城」，下車步行約 3–5 分鐘（約 300 公尺，估計）。<a class="underline text-kanazawa-blue" href="https://www.hokutetsu.co.jp/tourism-bus/castle-town" target="_blank" rel="noopener">周遊巴士官網</a></p></div></div><div class="trip-leg"><time>11:00</time><div><strong>兼六園 → 金澤城 → 玉泉院丸庭園</strong><p>步行，地圖第一段約 0.9 公里（含園內移動示意）；兩園相鄰，內部仍需步行，預留雪天休息。</p></div></div><div class="trip-leg"><time>12:30–13:00</time><div><strong>玉泉院丸庭園／午餐區 → 21 世紀美術館</strong><p>地圖兩段各約 0.71、0.39 公里，合計約 1.1 公里，依實際餐廳調整。</p></div></div><div class="trip-leg"><time>14:20–14:45</time><div><strong>21 世紀美術館 → 今井金箔總店</strong><p>步行道路約 1.07 公里、一般約 15 分鐘；下雪、孩子累或時間緊，搭計程車。目標 14:40–14:45 到店。</p></div></div><div class="trip-leg"><time>16:30 後</time><div><strong>今井金箔 → 金澤站百番街／FORUS</strong><p>優先計程車，道路約 3.35 公里、一般車程約 6 分鐘（不含叫車、塞車、雪況）；下車後走約 200 公尺。公車備選：思案橋站 → 18 花里線往金澤站，當天班次及車程再核對。</p></div></div><div class="trip-leg"><time>晚餐後</time><div><strong>百番街 → 輝成壽司 → NEON HOTEL</strong><p>百番街至壽司約 306 公尺、4–6 分鐘；車站東口回旅館步行約 0.5–0.8 公里（估計）、8–15 分鐘，購物後可叫車。</p></div></div></div>                        <details id="d4-osm-map" class="border border-blue-100 rounded-lg bg-blue-50/50">
+                    <div class="p-4 sm:p-6 space-y-6"><section class="trip-transport"><h4 class="trip-heading"><i class="fa-solid fa-route" aria-hidden="true"></i>交通移動</h4><p class="text-xs text-gray-600">依移動順序；時間為當地時間，步行為估計，雪天與候車須另留餘裕。</p><div><div class="trip-leg"><time>08:30 左右</time><div><strong>NEON HOTEL → 兼六園桂坂口</strong><p>建議計程車，現有地圖道路約 3.28 公里；金澤站東口亦可搭 RL 周遊巴士至「兼六園下・金澤城」，下車步行約 3–5 分鐘（約 300 公尺，估計）。<a class="transport-guide-link" href="./transport_bus.html#loop" target="_blank" rel="noopener">公車搭法 ↗</a><a class="transport-guide-link" href="./transport_taxi.html#city" target="_blank" rel="noopener">叫車方式 ↗</a><a class="underline text-kanazawa-blue" href="https://visitkanazawa.jp/tw/getting-around-kanazawa" target="_blank" rel="noopener">周遊巴士（官方中文）</a></p></div></div><div class="trip-leg"><time>11:00</time><div><strong>兼六園 → 金澤城 → 玉泉院丸庭園</strong><p>步行，地圖第一段約 0.9 公里（含園內移動示意）；兩園相鄰，內部仍需步行，預留雪天休息。</p></div></div><div class="trip-leg"><time>12:30–13:00</time><div><strong>玉泉院丸庭園／午餐區 → 21 世紀美術館</strong><p>地圖兩段各約 0.71、0.39 公里，合計約 1.1 公里，依實際餐廳調整。</p></div></div><div class="trip-leg"><time>14:20–14:45</time><div><strong>21 世紀美術館 → 今井金箔總店</strong><p>步行道路約 1.07 公里、一般約 15 分鐘；下雪、孩子累或時間緊，搭計程車。目標 14:40–14:45 到店。<a class="transport-guide-link" href="./transport_taxi.html#city" target="_blank" rel="noopener">叫車方式 ↗</a></p></div></div><div class="trip-leg"><time>16:30 後</time><div><strong>今井金箔 → 金澤站百番街／FORUS</strong><p>優先計程車，道路約 3.35 公里、一般車程約 6 分鐘（不含叫車、塞車、雪況）；下車後走約 200 公尺。公車備選：思案橋站 → 18 花里線往金澤站，當天班次及車程再核對。<a class="transport-guide-link" href="./transport_bus.html#imai" target="_blank" rel="noopener">公車搭法及站牌 ↗</a><a class="transport-guide-link" href="./transport_taxi.html#city" target="_blank" rel="noopener">計程車怎麼叫 ↗</a></p></div></div><div class="trip-leg"><time>晚餐後</time><div><strong>百番街 → 輝成壽司 → NEON HOTEL</strong><p>百番街至壽司約 306 公尺、4–6 分鐘；車站東口回旅館步行約 0.5–0.8 公里（估計）、8–15 分鐘，購物後可叫車。<a class="transport-guide-link" href="./transport_taxi.html#city" target="_blank" rel="noopener">叫車方式 ↗</a></p></div></div></div>                        <details id="d4-osm-map" class="border border-blue-100 rounded-lg bg-blue-50/50">
                             <summary class="cursor-pointer px-3 py-2 font-semibold text-sm text-kanazawa-blue">OpenStreetMap｜金澤市區行程</summary>
                             <div class="px-3 pb-3 space-y-2">
                                 <iframe src="./d4_osm_map.html?v=street-routes-20261229" class="w-full rounded-lg" style="height:62vh;min-height:440px;border:0" loading="lazy" title="Day 4 金澤市區的 OpenStreetMap 互動路線"></iframe>
@@ -734,8 +728,8 @@
                     </div>
 
 <div class="p-4 sm:p-6 space-y-6"><section class="trip-transport"><h4 class="trip-heading"><i class="fa-solid fa-route" aria-hidden="true"></i>交通移動</h4><p class="text-xs text-gray-600">依移動順序；時間為當地時間，步行為估計，雪天與候車須另留餘裕。</p><div>
-<div class="trip-leg"><time>08:30 前</time><div><strong>NEON HOTEL 退房 → 金澤站西口 3 號月台</strong><p>約 0.94 公里，步行 15–20 分鐘。本日帶行李，優先計程車；若含早餐，依出門時間提早用餐或依飯店指示處理。</p><label class="inline-flex items-center gap-1.5 text-xs text-gray-500 cursor-pointer mt-1"><input type="checkbox" onchange="toggleSpot('d5-1')" id="d5-1" class="spot-checkbox rounded text-kanazawa-red focus:ring-kanazawa-red"> 打卡完成</label></div></div>
-<div class="trip-leg"><time>09:10–09:55</time><div><strong>金澤站 → 小松機場</strong><p>預計搭直達機場巴士，1/24 實際班次仍須確認。前一晚查運行；下雪時改更早班次或提前叫車。備選：IR 石川鐵道至小松站，再轉機場接駁或計程車。</p></div></div>
+<div class="trip-leg"><time>08:30 前</time><div><strong>NEON HOTEL 退房 → 金澤站西口 3 號月台</strong><p>約 0.94 公里，步行 15–20 分鐘。本日帶行李，優先計程車；若含早餐，依出門時間提早用餐或依飯店指示處理。<a class="transport-guide-link" href="./transport_taxi.html#apps" target="_blank" rel="noopener">叫車方式 ↗</a></p><label class="inline-flex items-center gap-1.5 text-xs text-gray-500 cursor-pointer mt-1"><input type="checkbox" onchange="toggleSpot('d5-1')" id="d5-1" class="spot-checkbox rounded text-kanazawa-red focus:ring-kanazawa-red"> 打卡完成</label></div></div>
+<div class="trip-leg"><time>09:10–09:55</time><div><strong>金澤站 → 小松機場</strong><p>預計搭直達機場巴士，1/24 實際班次仍須確認。前一晚查運行；下雪時改更早班次或提前叫車。備選：IR 石川鐵道至小松站，再轉機場接駁或計程車。<a class="transport-guide-link" href="./transport_airport.html#depart" target="_blank" rel="noopener">回程接駁詳細指南 ↗</a></p></div></div>
 <div class="trip-leg"><time>11:45 JST</time><div><strong>小松 → 桃園 T2（BR157）</strong><p>台灣時間 14:25 抵達。</p></div></div></div></section>
 <section class="trip-spots"><h4 class="trip-heading"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>機場手續與注意事項</h4><p class="text-sm text-gray-600">於長榮櫃檯辦理報到與行李托運，預留約兩小時。小松機場內有免稅店，可視剩餘時間採買伴手禮。</p></section>
                     </div>
